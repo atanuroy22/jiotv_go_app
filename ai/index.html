@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Omni AI Assistant</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent-1: #4f8cff;
+      --accent-2: #9b6dff;
+      --accent-3: #22d3ee;
+      --danger: #f87171;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: flex; flex-direction: column; height: 100dvh; max-width: 720px; margin: 0 auto;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .sparkle-badge {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #8b5cf6 52%, #06b6d4 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(79, 140, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .icon-btn:active { opacity: 0.78; }
+
+    .tabs {
+      display: flex; gap: 6px; padding: 8px 12px; background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; text-align: center;
+    }
+    .tab.active {
+      background: rgba(79, 140, 255, 0.16); color: #dbeafe;
+      border-color: rgba(79, 140, 255, 0.45);
+    }
+
+    .panel { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+    .panel.active { display: flex; }
+
+    .messages {
+      flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.48;
+      word-wrap: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #2563eb, #6d28d9);
+      color: #fff; border-bottom-right-radius: 4px;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg img.thumb {
+      max-width: 180px; max-height: 140px; border-radius: 8px; display: block; margin-bottom: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .sources { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .src-chip {
+      font-size: 10px; color: #93c5fd; background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 999px; padding: 2px 7px;
+    }
+
+    .chips {
+      display: flex; gap: 6px; overflow-x: auto; padding: 6px 12px 4px; scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap; font-size: 11.5px; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); color: #cbd5e1; cursor: pointer;
+    }
+
+    .attach-bar {
+      display: none; align-items: center; gap: 8px; padding: 6px 12px;
+      background: rgba(79, 140, 255, 0.1); border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .attach-bar.visible { display: flex; }
+    .attach-bar img { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; }
+
+    .composer {
+      display: flex; align-items: flex-end; gap: 7px; padding: 9px 10px;
+      background: var(--surface); border-top: 1px solid var(--border);
+    }
+    .composer textarea {
+      flex: 1; resize: none; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); color: var(--text); padding: 9px 11px;
+      font-size: 13.5px; max-height: 92px; min-height: 38px; outline: none; font-family: inherit;
+    }
+    .circle-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .circle-btn.send {
+      border: none; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff;
+    }
+    .circle-btn:disabled { opacity: 0.45; }
+
+    .tool-scroll {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 14px; }
+    .card p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff; border: none; border-radius: 10px; padding: 9px 14px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .secondary-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .stt-output {
+      width: 100%; min-height: 120px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); padding: 10px; font-size: 13px;
+      font-family: inherit; resize: vertical; outline: none;
+    }
+    .status-line { font-size: 12px; color: var(--accent-3); min-height: 18px; }
+    .preview-shot { max-width: 100%; max-height: 220px; border-radius: 10px; display: none; margin-top: 8px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="sparkle-badge" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Omni AI Guide</div>
+          <div class="brand-sub">UI Help · Screenshot · Free Audio-to-Text</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="icon-btn" onclick="clearChat()">Clear</button>
+        <button class="icon-btn" onclick="closeAssistant()">Close</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="chat" onclick="switchTab('chat')">Ask AI</button>
+      <button class="tab" data-tab="shot" onclick="switchTab('shot')">Screenshot</button>
+      <button class="tab" data-tab="stt" onclick="switchTab('stt')">Audio to Text</button>
+    </div>
+
+    <!-- Tab 1: Ask AI -->
+    <div id="panel-chat" class="panel active">
+      <div class="messages" id="messages"></div>
+      <div class="chips" id="quickChips">
+        <button class="chip" onclick="quickAsk('How do I renew or enter a Custom ID?')">Renew / Custom ID</button>
+        <button class="chip" onclick="quickAsk('What is the difference between Lite and Universal editions?')">Lite vs Universal</button>
+        <button class="chip" onclick="quickAsk('How do category and language filters work?')">Filters &amp; Search</button>
+        <button class="chip" onclick="quickAsk('A channel is buffering or not playing, what should I check?')">Fix Playback</button>
+        <button class="chip" onclick="quickAsk('How do I download a movie in a lower quality?')">Movie Downloads</button>
+      </div>
+      <div class="attach-bar" id="attachBar">
+        <img id="attachThumb" alt="Screenshot" />
+        <span style="flex:1;color:#cbd5e1;" id="attachLabel">Screenshot attached</span>
+        <button class="icon-btn" onclick="clearAttachment()">Remove</button>
+      </div>
+      <div class="composer">
+        <button class="circle-btn" title="Attach screenshot" onclick="pickImage()">&#128247;</button>
+        <button class="circle-btn" title="Voice input" onclick="toggleQuickVoice()">&#127908;</button>
+        <textarea id="chatInput" rows="1" placeholder="Ask about UI features, renewal, filters, or playback..."></textarea>
+        <button class="circle-btn send" id="sendBtn" title="Send" onclick="sendChat()">&#10148;</button>
+      </div>
+    </div>
+
+    <!-- Tab 2: Screenshot Guide -->
+    <div id="panel-shot" class="panel">
+      <div class="tool-scroll">
+        <div class="card">
+          <h3>Screenshot Help</h3>
+          <p>Select a screenshot from the app (error banner, settings popup, recharge screen, or player). AI explains what the screen shows and what button to tap next.</p>
+          <div class="btn-row">
+            <button class="primary-btn" onclick="pickImage(true)">Choose Screenshot</button>
+          </div>
+          <img id="shotTabPreview" class="preview-shot" alt="Selected screenshot" />
+        </div>
+        <div class="card">
+          <h3>Quick Screenshot Prompts</h3>
+          <p>Tap one after choosing your image:</p>
+          <div class="btn-row">
+            <button class="secondary-btn" onclick="analyzeScreenshot('Explain this screen and tell me what button to tap next.')">What to tap next?</button>
+            <button class="secondary-btn" onclick="analyzeScreenshot('Why is this error happening and how do I fix it in the app UI?')">Fix this error</button>
+            <button class="secondary-btn" onclick="analyzeScreenshot('How do I complete activation or renewal on this screen?')">Renewal steps</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Audio to Text -->
+    <div id="panel-stt" class="panel">
+      <div class="tool-scroll">
+        <div class="card">
+          <h3>Free Audio to Text Converter</h3>
+          <p>Record directly using your microphone or choose an audio file (.mp3, .wav, .m4a, .ogg, .webm) to transcribe speech cleanly.</p>
+          <div class="btn-row">
+            <button class="primary-btn" id="recBtn" onclick="toggleMicRecord()">Start Recording</button>
+            <button class="secondary-btn" onclick="pickAudioFile()">Choose Audio File</button>
+          </div>
+          <div class="status-line" id="sttStatus" style="margin-top:8px;"></div>
+        </div>
+        <div class="card">
+          <h3>Transcript</h3>
+          <textarea id="sttResult" class="stt-output" placeholder="Transcribed text will appear here..."></textarea>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="secondary-btn" onclick="copyTranscript()">Copy Text</button>
+            <button class="primary-btn" onclick="sendTranscriptToChat()">Ask AI with This</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file pickers for browser fallback when native picker isn't needed -->
+  <input type="file" id="imgPicker" accept="image/*" style="display:none" />
+  <input type="file" id="audPicker" accept="audio/*" style="display:none" />
+
+  <script>
+    const pendingCallbacks = {};
+    let reqCounter = 1;
+    let attachedImageBase64 = null;
+    let attachedImageMime = "image/jpeg";
+    let localDocs = [];
+    let isRecordingMic = false;
+    let goToShotAfterPick = false;
+
+    function hasBridge() {
+      return typeof window.JtvAiBridge !== "undefined";
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRich(text) {
+      let html = esc(text);
+      html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/`([^`]+)`/g, "<code style='background:rgba(255,255,255,0.08);padding:1px 4px;border-radius:4px;'>$1</code>");
+      html = html.replace(/\n/g, "<br/>");
+      return html;
+    }
+
+    function addMsg(role, text, imgDataUrl, sources) {
+      const box = document.getElementById("messages");
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      let inner = "";
+      if (imgDataUrl) {
+        inner += `<img class="thumb" src="${imgDataUrl}" alt="Attached" />`;
+      }
+      inner += `<div>${formatRich(text)}</div>`;
+      if (sources && sources.length) {
+        inner += `<div class="sources">` + sources.map(s => `<span class="src-chip">${esc(s)}</span>`).join("") + `</div>`;
+      }
+      div.innerHTML = inner;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function clearChat() {
+      document.getElementById("messages").innerHTML = "";
+      addMsg("bot", "Hi! Ask me anything about using Omni TV — navigation, Live TV filters, renewal / Custom ID, movie downloads, playback help, screenshots, or audio-to-text.");
+    }
+
+    function closeAssistant() {
+      if (hasBridge() && JtvAiBridge.closeAssistant) {
+        JtvAiBridge.closeAssistant();
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+    }
+
+    function clearAttachment() {
+      attachedImageBase64 = null;
+      document.getElementById("attachBar").classList.remove("visible");
+      document.getElementById("shotTabPreview").style.display = "none";
+    }
+
+    function setAttachment(mime, base64Data) {
+      attachedImageMime = mime || "image/jpeg";
+      attachedImageBase64 = base64Data;
+      const url = `data:${attachedImageMime};base64,${attachedImageBase64}`;
+      document.getElementById("attachThumb").src = url;
+      document.getElementById("attachBar").classList.add("visible");
+      const shotImg = document.getElementById("shotTabPreview");
+      shotImg.src = url;
+      shotImg.style.display = "block";
+    }
+
+    function pickImage(stayOnShotTab) {
+      goToShotAfterPick = !!stayOnShotTab;
+      if (hasBridge() && JtvAiBridge.pickImage) {
+        JtvAiBridge.pickImage();
+      } else {
+        document.getElementById("imgPicker").click();
+      }
+    }
+
+    function pickAudioFile() {
+      if (hasBridge() && JtvAiBridge.pickAudio) {
+        JtvAiBridge.pickAudio();
+      } else {
+        document.getElementById("audPicker").click();
+      }
+    }
+
+    document.getElementById("imgPicker").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf("base64,");
+        if (idx >= 0) setAttachment(file.type || "image/jpeg", res.slice(idx + 7));
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("audPicker").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("sttStatus").textContent = "Transcribing audio...";
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf("base64,");
+        if (idx >= 0) runStt(file.type || "audio/mp4", res.slice(idx + 7), file.name || "audio.m4a");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    function callBridgeAsync(fnName, payloadJson, cb) {
+      const reqId = "r_" + (reqCounter++);
+      pendingCallbacks[reqId] = cb;
+      if (hasBridge() && typeof JtvAiBridge[fnName] === "function") {
+        JtvAiBridge[fnName](reqId, payloadJson);
+      } else {
+        setTimeout(() => {
+          window.__onJtvAiResponse(reqId, JSON.stringify({
+            ok: false,
+            error: "Live AI and STT run inside the Omni TV mobile app."
+          }));
+        }, 50);
+      }
+    }
+
+    window.__onJtvAiResponse = function (reqId, jsonStr) {
+      const cb = pendingCallbacks[reqId];
+      if (!cb) return;
+      delete pendingCallbacks[reqId];
+      try { cb(JSON.parse(jsonStr)); } catch (e) { cb({ ok: false, error: String(e) }); }
+    };
+
+    window.__onJtvImagePicked = function (mime, base64Data) {
+      setAttachment(mime, base64Data);
+      if (!goToShotAfterPick) switchTab("chat");
+    };
+
+    window.__onJtvSttStatus = function (msg) {
+      document.getElementById("sttStatus").textContent = msg || "";
+    };
+
+    window.__onJtvSttResult = function (text, isError) {
+      document.getElementById("sttStatus").textContent = isError ? text : "Transcription ready.";
+      if (!isError && text) {
+        const box = document.getElementById("sttResult");
+        box.value = text;
+        if (!document.getElementById("panel-stt").classList.contains("active")) {
+          const inp = document.getElementById("chatInput");
+          inp.value = (inp.value ? inp.value + " " : "") + text;
+        }
+      }
+      isRecordingMic = false;
+      document.getElementById("recBtn").textContent = "Start Recording";
+    };
+
+    function sendChat(overrideText) {
+      const inputEl = document.getElementById("chatInput");
+      const text = (overrideText !== undefined ? overrideText : inputEl.value).trim();
+      if (!text && !attachedImageBase64) return;
+      const question = text || "Explain this screenshot in simple UI steps.";
+      const imgUrl = attachedImageBase64 ? `data:${attachedImageMime};base64,${attachedImageBase64}` : null;
+      const imgB64 = attachedImageBase64;
+      const imgMime = attachedImageMime;
+
+      if (overrideText === undefined) inputEl.value = "";
+      clearAttachment();
+      switchTab("chat");
+
+      addMsg("user", question, imgUrl);
+      const thinkingEl = addMsg("bot", "Thinking...");
+      document.getElementById("sendBtn").disabled = true;
+
+      callBridgeAsync("askAi", JSON.stringify({
+        query: question,
+        imageBase64: imgB64 || "",
+        imageMime: imgMime || ""
+      }), (res) => {
+        document.getElementById("sendBtn").disabled = false;
+        if (res && res.ok) {
+          thinkingEl.innerHTML = `<div>${formatRich(res.answer || "No answer returned.")}</div>` +
+            ((res.sources && res.sources.length)
+              ? `<div class="sources">` + res.sources.map(s => `<span class="src-chip">${esc(s)}</span>`).join("") + `</div>`
+              : "");
+        } else {
+          // Offline local RAG fallback using public docs.json if loaded in standalone browser
+          const fallback = searchDocsFallback(question);
+          thinkingEl.innerHTML = `<div>${formatRich(fallback || (res && res.error) || "Unable to reach AI right now.")}</div>`;
+        }
+        const box = document.getElementById("messages");
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    function quickAsk(q) { sendChat(q); }
+
+    function analyzeScreenshot(promptText) {
+      if (!attachedImageBase64) {
+        pickImage(true);
+        return;
+      }
+      sendChat(promptText);
+    }
+
+    function toggleQuickVoice() {
+      toggleMicRecord();
+    }
+
+    function toggleMicRecord() {
+      const btn = document.getElementById("recBtn");
+      if (hasBridge() && JtvAiBridge.toggleRecording) {
+        isRecordingMic = !isRecordingMic;
+        btn.textContent = isRecordingMic ? "Stop Recording" : "Start Recording";
+        document.getElementById("sttStatus").textContent = isRecordingMic ? "Listening... tap Stop when finished." : "Transcribing...";
+        JtvAiBridge.toggleRecording();
+      } else {
+        document.getElementById("sttStatus").textContent = "Microphone recording works inside the mobile app.";
+      }
+    }
+
+    function runStt(mime, base64Audio, fileName) {
+      callBridgeAsync("transcribeAudio", JSON.stringify({
+        mime: mime,
+        base64: base64Audio,
+        fileName: fileName
+      }), (res) => {
+        if (res && res.ok) {
+          window.__onJtvSttResult(res.text || "", false);
+        } else {
+          window.__onJtvSttResult((res && res.error) || "Transcription failed.", true);
+        }
+      });
+    }
+
+    function copyTranscript() {
+      const val = document.getElementById("sttResult").value;
+      if (!val) return;
+      if (hasBridge() && JtvAiBridge.copyText) {
+        JtvAiBridge.copyText(val);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(val);
+      }
+      document.getElementById("sttStatus").textContent = "Copied to clipboard.";
+    }
+
+    function sendTranscriptToChat() {
+      const val = document.getElementById("sttResult").value.trim();
+      if (!val) return;
+      document.getElementById("chatInput").value = val;
+      switchTab("chat");
+    }
+
+    function searchDocsFallback(q) {
+      if (!localDocs.length) return "";
+      const words = q.toLowerCase().split(/\W+/).filter(w => w.length > 2);
+      let best = null, bestScore = 0;
+      for (const d of localDocs) {
+        const hay = (d.title + " " + d.content + " " + (d.keywords || []).join(" ")).toLowerCase();
+        let score = 0;
+        for (const w of words) if (hay.includes(w)) score++;
+        if (score > bestScore) { bestScore = score; best = d; }
+      }
+      return best ? `**${best.title}**\n${best.content}` : "";
+    }
+
+    fetch("./docs.json").then(r => r.json()).then(d => {
+      if (d && Array.isArray(d.docs)) localDocs = d.docs;
+    }).catch(() => {});
+
+    clearChat();
+  </script>
+</body>
+</html>
