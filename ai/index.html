@@ -381,7 +381,48 @@
       else if (navigator.clipboard) navigator.clipboard.writeText(val);
     }
 
-    function clearChat() { clearAttachment(); document.getElementById("messages").innerHTML = ""; renderHero(); }
+    const HIST_KEY = "jtv_ai_daily_chat_v1";
+    function localTodayKey() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    function loadDailyTurns() {
+      try {
+        const raw = localStorage.getItem(HIST_KEY);
+        if (!raw) return [];
+        const obj = JSON.parse(raw);
+        if (!obj || obj.date !== localTodayKey() || !Array.isArray(obj.turns)) {
+          localStorage.removeItem(HIST_KEY);
+          return [];
+        }
+        return obj.turns;
+      } catch (_) { return []; }
+    }
+    function saveDailyTurn(q, a, sources, action, actionLabel) {
+      try {
+        const turns = loadDailyTurns();
+        turns.push({ q, a, sources: sources || [], action: action || "", actionLabel: actionLabel || "" });
+        if (turns.length > 30) turns.splice(0, turns.length - 30);
+        localStorage.setItem(HIST_KEY, JSON.stringify({ date: localTodayKey(), turns }));
+      } catch (_) {}
+    }
+    function restoreDailyChat() {
+      const turns = loadDailyTurns();
+      if (!turns.length) return false;
+      for (const t of turns) {
+        addUserTurn(t.q, null);
+        const body = addBotThinking();
+        fillBotReply(body, t.a, t.sources, t.action, t.actionLabel);
+      }
+      return true;
+    }
+
+    function clearChat() {
+      clearAttachment();
+      try { localStorage.removeItem(HIST_KEY); } catch (_) {}
+      document.getElementById("messages").innerHTML = "";
+      renderHero();
+    }
     function closeAssistant() { if (hasBridge() && JtvAiBridge.closeAssistant) JtvAiBridge.closeAssistant(); }
     function switchTab(tab) {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -455,8 +496,12 @@
 
       callBridgeAsync("askAi", JSON.stringify({ query: question, imageBase64: imgB64||"", imageMime: imgMime||"" }), (res) => {
         document.getElementById("sendBtn").disabled = false;
-        if (res && res.ok) fillBotReply(botBody, res.answer || "", res.sources || [], res.action || "", res.actionLabel || "");
-        else fillBotReply(botBody, (res && res.error) || "Unable to reach AI right now.", [], "", "");
+        if (res && res.ok) {
+          fillBotReply(botBody, res.answer || "", res.sources || [], res.action || "", res.actionLabel || "");
+          saveDailyTurn(question, res.answer || "", res.sources || [], res.action || "", res.actionLabel || "");
+        } else {
+          fillBotReply(botBody, (res && res.error) || "Unable to reach AI right now.", [], "", "");
+        }
       });
     }
     function quickAsk(q) { sendChat(q); }
@@ -485,6 +530,7 @@
     if (hasBridge() && JtvAiBridge.getPlanStatusJson) {
       try { window.__setJtvPlanContext(JSON.parse(JtvAiBridge.getPlanStatusJson())); } catch (_) {}
     } else { renderHero(); }
+    restoreDailyChat();
   </script>
 </body>
 </html>
