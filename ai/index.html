@@ -186,11 +186,12 @@
     <div id="panel-chat" class="panel active">
       <div class="messages" id="messages"></div>
       <div class="chips" id="quickChips">
+        <button class="chip" onclick="quickAsk('How do subscribed users enable Multi Play?')">Enable Multi Play</button>
+        <button class="chip" onclick="quickAsk('How do I log in with a Jio SIM or OTP?')">Login with Jio SIM</button>
         <button class="chip" onclick="quickAsk('How do I renew or enter a Custom ID?')">Renew / Custom ID</button>
-        <button class="chip" onclick="quickAsk('What is the difference between Lite and Universal editions?')">Lite vs Universal</button>
         <button class="chip" onclick="quickAsk('How do category and language filters work?')">Filters &amp; Search</button>
         <button class="chip" onclick="quickAsk('A channel is buffering or not playing, what should I check?')">Fix Playback</button>
-        <button class="chip" onclick="quickAsk('How do I download a movie in a lower quality?')">Movie Downloads</button>
+        <button class="chip" onclick="quickAsk('How do I download a movie in a chosen quality?')">Movie Downloads</button>
       </div>
       <div class="attach-bar" id="attachBar">
         <img id="attachThumb" alt="Screenshot" />
@@ -305,7 +306,7 @@
 
     function clearChat() {
       document.getElementById("messages").innerHTML = "";
-      addMsg("bot", "Hi! Ask me anything about using Omni TV — navigation, Live TV filters, renewal / Custom ID, movie downloads, playback help, screenshots, or audio-to-text.");
+      addMsg("bot", "Hi! Ask me anything about using Omni TV — Multi Play setup, Jio SIM / OTP login, Custom ID renewal, filters, movie downloads, playback help, screenshots, or audio-to-text.");
     }
 
     function closeAssistant() {
