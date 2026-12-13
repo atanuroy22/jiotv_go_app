@@ -1,55 +1,67 @@
 {
-  "version": 1,
+  "version": 2,
   "appName": "Omni TV (JioTV Go)",
   "scope": "public_ui_guide_only",
   "docs": [
     {
-      "id": "overview_editions",
-      "title": "App Overview & Editions (Lite vs Universal)",
-      "keywords": ["overview", "edition", "lite", "universal", "difference", "cloud ui", "omni ui", "free jio"],
-      "content": "Omni TV is a media player interface designed for both Android TV remotes (D-pad) and mobile touchscreens. It comes in two UI editions using the same app ID so switching keeps your settings: 1) Universal Edition: includes Cloud UI, Live Events, Movies & Series tabs, Chromecast, plus the local Free Jio server option. 2) Lite Edition: targets modern Android (API 36) without old-device install warnings and includes Cloud UI, Live Events, Movies, and Series tabs cleanly. You can view or switch editions anytime from Omni Settings."
+      "id": "app_overview",
+      "title": "App Overview & Key Features",
+      "keywords": ["overview", "omni tv", "omni ui", "features", "live tv", "sports", "movies", "series", "pip", "cast"],
+      "content": "Omni TV (JioTV Go) is a unified player interface for both Android TV (D-pad remote) and Mobile (touch). It provides Live TV server cards (including Free Jio and custom playlists), Live Events (sports & highlights), Movies & Series catalogs, mobile Picture-in-Picture (PiP), mobile Cast support, Favorites, Light/Dark themes, and this built-in AI Help, Screenshot Guide, and Free Audio-to-Text assistant."
     },
     {
       "id": "home_navigation",
       "title": "Home Screen, Tabs & Quick Actions",
-      "keywords": ["home", "tab", "live tv", "live events", "sports", "settings", "refresh", "add server", "cast", "navigation", "tv", "mobile"],
-      "content": "On Home (Omni UI), the top bar gives quick access to: + Add server (add custom .m3u / .m3u8 / .json playlists with optional icon), Cast button (on mobile), Refresh, and the Settings gear (Omni Settings). Below the header, switch between Live TV (server cards) and Live Events (live, upcoming, and ended sports/events with highlights). On Android TV, navigate cards with D-pad arrows, press OK/Center to open, and Back to return to Live TV."
+      "keywords": ["home", "tab", "live tv", "live events", "sports", "settings", "refresh", "add server", "cast", "navigation", "autoselect", "autoopen", "autoboot"],
+      "content": "On Home (Omni UI), the top bar provides: + Add server (add custom .m3u / .m3u8 / .json playlists with an optional logo link), Cast (mobile), Refresh, and Omni Settings (gear icon). Switch between Live TV cards and Live Events (Live, Upcoming, Ended/Highlights). In Omni Settings, you can configure PiP (mobile), AutoSelect Server, AutoOpen countdown, Light/Dark theme, Autoboot on power-on, Clear Cache, or Reset Server Setting."
     },
     {
       "id": "recharge_activation",
       "title": "Profile / Custom ID, Activation & Renewal (Recharge)",
-      "keywords": ["recharge", "renew", "renewal", "activation", "activate", "coupon", "custom id", "profile", "expiry", "days remaining", "subscription", "valid"],
-      "content": "To activate or renew access in the UI: 1) Tap the Settings gear (Omni Settings) on the top-right of the Home screen. 2) Tap the circular Profile icon next to 'Omni Settings' to open the Custom ID / Profile dialog. 3) Enter your Custom ID or activation code and tap Apply. 4) Use Refetch to refresh your current validity status or tap Renew to open the renewal option. When less than 2 days remain, the Home footer displays a remaining-days reminder banner."
+      "keywords": ["recharge", "renew", "renewal", "activation", "activate", "coupon", "custom id", "profile", "expiry", "days remaining", "subscription", "subscribed"],
+      "content": "To activate or renew your subscription in the UI: 1) Tap the Settings gear (Omni Settings) at the top-right of Home. 2) Tap the circular Profile icon next to 'Omni Settings'. 3) Enter your Custom ID or activation code and tap Apply. 4) Tap Refetch anytime to refresh validity or tap Renew to renew your plan. Within 2 days of expiry, a remaining-days banner appears in the Home footer."
+    },
+    {
+      "id": "multiplay_subscriber_features",
+      "title": "Subscriber Features & How to Enable Multi Play",
+      "keywords": ["multiplay", "multi play", "subscribe", "subscribed", "paid", "failover", "backup", "hidden servers", "logs", "live events", "movies", "xstream", "dramabox"],
+      "content": "Subscribed users unlock: 1) Multi Play (automatic backup failover & merged subscribed channel lists), 2) Live Events / Sports tab, 3) Movies, Series, DramaBox, and Xstream cards, 4) Hidden Servers management in Omni Settings, and 5) Diagnostic Logs button in Omni Settings. To enable Multi Play: open any Live TV channel server -> open the channel Settings panel -> toggle ON 'Multi Play'. Multi Play is visible only for active subscribed accounts and lets failed channels switch automatically to working backup servers."
+    },
+    {
+      "id": "jio_sim_and_login",
+      "title": "Logging In with Jio SIM, OTP & Accounts",
+      "keywords": ["jio sim", "sim", "login", "sign in", "otp", "password", "free jio", "account", "multi account", "switch account", "logout"],
+      "content": "To sign in inside Jio login dialogs: 1) Jio SIM login (fastest on a Jio mobile network): switch to 'OTP / SIM' mode and tap the 'Jio SIM' button to authenticate directly with your active Jio SIM without entering an OTP manually. 2) OTP login: enter your 10-digit Jio mobile number -> tap 'Send OTP' -> enter the 6-digit OTP and verify. 3) Password login: switch to the 'Password' tab to log in with your password. For Free Jio on Universal setups, sign in via the Free Jio login prompt when asked. On supported multi-account servers, use the top account selector dropdown to add or switch between signed-in profiles."
     },
     {
       "id": "channels_filters",
       "title": "Channel Browser, Category & Language Filters & Search",
-      "keywords": ["channel", "filter", "category", "language", "search", "clear", "favorite", "pin", "server", "free jio", "alliance"],
-      "content": "Inside any Live TV server screen, use the top search bar to find channels by name, or use the compact Category and Language dropdowns to narrow the list by genre or language. Tap the clear/delete icon next to the filters to reset Category and Language back to All. Long-press (or star) a channel to add it to Favorites for one-tap access. Inside a multi-source server, you can also pick a preferred default server or switch accounts using the account dropdown where supported."
+      "keywords": ["channel", "filter", "category", "language", "search", "clear", "delete", "favorite", "pin", "gestures", "volume", "brightness"],
+      "content": "Inside Live TV channels, use Search to look up channels quickly, or open the compact Category and Language dropdowns to narrow results. Tap the clear/delete icon beside the filter bar to reset filters back to All. Long-press (or star) channels to add them to Favorites. On mobile players, you can toggle Vol/Bright Gestures and Double-tap to Seek inside the channel Settings drawer."
     },
     {
       "id": "movies_series_downloads",
       "title": "Movies, Series, Quality Picker & Offline Downloads",
       "keywords": ["movie", "series", "episode", "download", "quality", "size", "mbbox", "mvbox", "dramabox", "xstream", "player"],
-      "content": "Open a Movie or Drama/Xstream card from the Home screen to browse Featured, Trending, Movies, and Series catalogs. Opening a Series shows episode cards cleanly with dedicated episode loading indicators. On supported Movies/Drama cards (mobile), tapping the Download button opens a Quality & Size selector panel so you can pick the resolution (such as 480p, 720p, or 1080p) and file size before starting the download."
+      "content": "Open a Movies, DramaBox, or Xstream card to browse movies, trending titles, live channels, and series. Tapping a series opens its episode list with in-view episode loading progress. On mobile, tapping Download on supported titles opens a Quality & File Size picker panel (e.g., 480p, 720p, 1080p) so you can choose your preferred size before downloading."
     },
     {
       "id": "player_troubleshooting",
       "title": "Playback Troubleshooting & Error Tips",
-      "keywords": ["error", "not playing", "buffering", "403", "404", "stuck", "black screen", "region", "sign in", "login", "audio", "subtitle"],
-      "content": "If a live channel or movie fails to start or buffers: 1) Inside the player overlay, try switching the Server/Quality track (e.g., Auto, High, or Low). 2) Tap Refresh on Home or inside the server list if stream links expired. 3) If a dialog asks you to sign in or renew, open Omni Settings -> Profile / Account menu to verify or re-authenticate your session. 4) Ensure your internet connection or VPN/DNS isn't blocking media CDNs. You can also upload a screenshot of the error here for step-by-step guidance."
+      "keywords": ["error", "not playing", "buffering", "403", "404", "stuck", "black screen", "region", "sign in", "audio", "subtitle"],
+      "content": "If a stream buffers or fails to play: 1) Subscribed users should turn ON 'Multi Play' in the channel Settings panel so failed streams retry automatically on backup sources. 2) Inside the player overlay, switch Source / Quality (Auto, High, Low). 3) Tap Refresh on Home or inside the channel list if temporary stream links expired. 4) If prompted to sign in or renew, check your account login (Jio SIM / OTP) or Profile Custom ID validity in Omni Settings. 5) Check internet/VPN/DNS settings. You can upload a screenshot here for step-by-step guidance."
     },
     {
       "id": "assistant_tools",
-      "title": "Using This AI Help, Screenshot Guide & Audio-to-Text Tool",
+      "title": "Using AI Help, Screenshot Guide & Free Audio-to-Text",
       "keywords": ["ai", "help", "screenshot", "image", "audio", "voice", "stt", "speech", "transcribe", "microphone"],
-      "content": "This mobile Help Assistant offers three built-in tools: 1) Ask AI: Ask questions about app screens, filters, editions, activation/renewal steps, or troubleshooting. 2) Screenshot Help: Attach any app screenshot or error popup to get clear instructions on what the screen means and what to tap next. 3) Audio to Text: Record voice directly from your phone mic or choose an audio file (.mp3, .wav, .m4a, .webm, .ogg) to convert speech to accurate text completely free, then copy it or send it to AI."
+      "content": "This mobile Help Assistant has three tabs: 1) Ask AI: answers UI usage, Multi Play setup, Jio SIM/OTP login, activation/renewal, filters, and troubleshooting questions. 2) Screenshot: attach any app screenshot or error dialog for clear next-step instructions. 3) Audio to Text: record from your phone mic or pick an audio file (.mp3, .wav, .m4a, .ogg, .webm) to transcribe speech to text free, then copy it or ask AI."
     },
     {
       "id": "disclaimer_privacy",
       "title": "Player Disclaimer & Public Assistant Scope",
       "keywords": ["disclaimer", "legal", "content provider", "privacy", "security"],
-      "content": "Omni TV (JioTV Go) is strictly a player interface and is not a content provider or broadcaster. Streams come from user-selected servers or playlists. This assistant only answers public UI usage, troubleshooting, recharge flow, image help, and audio-to-text questions."
+      "content": "Omni TV (JioTV Go) is strictly a player interface and is not a content provider or broadcaster. Streams come from user-selected servers or playlists. This assistant only answers public UI usage, troubleshooting, activation UI flow, image help, and audio-to-text questions."
     }
   ]
 }
