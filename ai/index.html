@@ -9,230 +9,188 @@
       --bg: #0f1117;
       --surface: #171a23;
       --surface-2: #1f2430;
-      --surface-hover: #262c3b;
       --border: rgba(255, 255, 255, 0.09);
       --text: #eceff4;
       --muted: #9aa4b8;
-      --accent-blue: #4b8bff;
-      --accent-purple: #9b6dff;
-      --accent-cyan: #22d3ee;
-      --user-bubble: #252b3b;
-      --code-bg: #12151d;
+      --blue: #4b8bff;
+      --purple: #9b6dff;
+      --cyan: #22d3ee;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; height: 100%; width: 100%;
       background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow: hidden;
     }
-    .app {
-      display: flex; flex-direction: column; height: 100dvh; max-width: 760px; margin: 0 auto;
-    }
-
-    /* Top Bar — Gemini / ChatGPT minimal header */
+    .app { display: flex; flex-direction: column; height: 100dvh; max-width: 760px; margin: 0 auto; }
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: var(--bg); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
     }
     .model-pill {
       display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px;
       border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
     }
-    .sparkle-dot {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+    .star-badge {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--cyan));
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-name { font-size: 14px; font-weight: 600; letter-spacing: 0.1px; }
-    .brand-tag {
-      font-size: 10px; color: #a5b4fc; background: rgba(75, 139, 255, 0.14);
-      padding: 2px 6px; border-radius: 999px;
+    .brand-name { font-size: 13.5px; font-weight: 600; }
+    .status-pill {
+      font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(75, 139, 255, 0.14); color: #93c5fd;
     }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .top-actions { display: flex; gap: 6px; }
     .ghost-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 500; cursor: pointer;
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer;
     }
-    .ghost-btn:active { background: var(--surface-hover); }
 
-    /* Mode Segmented Pill (Chat / Screenshot / Audio to Text) */
-    .mode-wrap { padding: 8px 14px 4px; background: var(--bg); }
+    .mode-wrap { padding: 7px 14px 3px; }
     .mode-bar {
       display: flex; background: var(--surface); border: 1px solid var(--border);
       border-radius: 12px; padding: 3px; gap: 3px;
     }
     .mode-btn {
-      flex: 1; padding: 7px 6px; border: none; border-radius: 9px;
-      background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
+      flex: 1; padding: 6px; border: none; border-radius: 9px; background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .mode-btn.active { background: var(--surface-2); color: var(--text); }
 
     .panel { display: none; flex: 1; flex-direction: column; overflow: hidden; }
     .panel.active { display: flex; }
 
-    /* Messages Stream — ChatGPT / Gemini style */
     .scroll-area {
-      flex: 1; overflow-y: auto; padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 16px;
+      flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .plan-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; font-size: 12px;
+      background: rgba(75, 139, 255, 0.12); border: 1px solid rgba(75, 139, 255, 0.35);
+    }
+    .plan-banner.visible { display: flex; }
+    .plan-cta {
+      border: none; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 600;
+      background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; cursor: pointer; flex-shrink: 0;
     }
 
     .welcome-hero {
-      margin: auto 0; padding: 16px 6px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      margin: auto 0; padding: 10px 4px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .hero-star {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--cyan));
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(75, 139, 255, 0.25);
     }
     .hero-title {
-      font-size: 20px; font-weight: 700;
+      font-size: 19px; font-weight: 700;
       background: linear-gradient(90deg, #e2e8f0, #93c5fd, #c4b5fd);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero-sub { font-size: 12.5px; color: var(--muted); max-width: 300px; line-height: 1.45; }
-    .prompt-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 6px;
-    }
+    .hero-sub { font-size: 12px; color: var(--muted); max-width: 310px; line-height: 1.4; }
+    .prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
     .prompt-card {
       text-align: left; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 11px; color: var(--text); cursor: pointer;
-      display: flex; flex-direction: column; gap: 4px;
+      border-radius: 13px; padding: 10px; color: var(--text); cursor: pointer;
     }
-    .prompt-card:active { background: var(--surface-hover); }
-    .prompt-card strong { font-size: 12.5px; color: #dbeafe; }
-    .prompt-card span { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .prompt-card strong { display: block; font-size: 12px; color: #dbeafe; margin-bottom: 2px; }
+    .prompt-card span { font-size: 11px; color: var(--muted); }
 
-    /* Message rows */
     .turn-user { display: flex; justify-content: flex-end; }
     .user-pill {
-      max-width: 82%; background: var(--user-bubble); border: 1px solid var(--border);
-      padding: 10px 14px; border-radius: 18px 18px 4px 18px;
-      font-size: 14px; line-height: 1.45; word-wrap: break-word;
-    }
-    .user-pill img.thumb {
-      max-width: 190px; max-height: 150px; border-radius: 10px; display: block; margin-bottom: 7px;
-    }
-
-    .turn-bot { display: flex; align-items: flex-start; gap: 10px; }
-    .bot-avatar {
-      width: 24px; height: 24px; border-radius: 50%; margin-top: 2px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
-      display: flex; align-items: center; justify-content: center;
-    }
-    .bot-body {
-      flex: 1; min-width: 0; font-size: 14px; line-height: 1.56; color: var(--text);
+      max-width: 82%; background: #252b3b; border: 1px solid var(--border);
+      padding: 9px 13px; border-radius: 18px 18px 4px 18px; font-size: 13.5px; line-height: 1.45;
       word-wrap: break-word;
     }
-    .bot-body h3, .bot-body h4 { margin: 8px 0 4px; font-size: 14.5px; color: #fff; }
-    .bot-body ul, .bot-body ol { margin: 5px 0; padding-left: 18px; }
-    .bot-body li { margin: 3px 0; }
-    .bot-body code {
-      background: var(--code-bg); border: 1px solid var(--border);
-      padding: 1px 5px; border-radius: 5px; font-size: 12.5px;
+    .user-pill img.thumb { max-width: 180px; max-height: 140px; border-radius: 10px; display: block; margin-bottom: 6px; }
+
+    .turn-bot { display: flex; align-items: flex-start; gap: 9px; }
+    .bot-body { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.54; word-wrap: break-word; }
+    .bot-body h4 { margin: 7px 0 3px; font-size: 14px; color: #fff; }
+    .bot-body ul { margin: 4px 0; padding-left: 18px; }
+    .bot-body li { margin: 2px 0; }
+    .bot-body code { background: #12151d; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .action-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+    .action-btn {
+      border: none; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 600;
+      background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; cursor: pointer;
     }
-    .bot-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .bot-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
     .src-chip {
-      font-size: 10.5px; color: #93c5fd; background: rgba(75, 139, 255, 0.12);
-      border: 1px solid rgba(75, 139, 255, 0.28); border-radius: 999px; padding: 2px 8px;
+      font-size: 10px; color: #93c5fd; background: rgba(75, 139, 255, 0.12);
+      border: 1px solid rgba(75, 139, 255, 0.25); border-radius: 999px; padding: 2px 7px;
     }
     .copy-mini {
-      font-size: 10.5px; color: var(--muted); background: transparent; border: 1px solid var(--border);
+      font-size: 10px; color: var(--muted); background: transparent; border: 1px solid var(--border);
       border-radius: 999px; padding: 2px 8px; cursor: pointer;
     }
 
-    /* Typing dots */
-    .dots { display: inline-flex; gap: 4px; align-items: center; height: 20px; }
-    .dots i {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--muted); display: block;
-      animation: bounce 1.2s infinite ease-in-out;
-    }
-    .dots i:nth-child(2) { animation-delay: 0.15s; }
-    .dots i:nth-child(3) { animation-delay: 0.3s; }
-    @keyframes bounce {
-      0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); }
-      40% { opacity: 1; transform: scale(1.1); }
-    }
+    .dots { display: inline-flex; gap: 4px; align-items: center; height: 18px; }
+    .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); display: block; opacity: 0.7; }
 
-    /* Bottom Composer — Gemini / ChatGPT floating rounded pill */
-    .composer-shell { padding: 6px 12px 12px; background: var(--bg); }
+    .composer-shell { padding: 6px 12px 10px; }
     .attach-preview {
       display: none; align-items: center; gap: 8px; padding: 6px 10px; margin-bottom: 6px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; font-size: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; font-size: 12px;
     }
     .attach-preview.visible { display: flex; }
-    .attach-preview img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
+    .attach-preview img { width: 32px; height: 32px; border-radius: 7px; object-fit: cover; }
 
     .composer-pill {
       display: flex; align-items: flex-end; gap: 6px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 26px; padding: 6px 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 5px 7px;
     }
     .composer-pill textarea {
       flex: 1; resize: none; border: none; background: transparent; color: var(--text);
-      padding: 8px 6px; font-size: 14px; max-height: 110px; min-height: 36px;
-      outline: none; font-family: inherit;
+      padding: 8px 6px; font-size: 13.5px; max-height: 100px; min-height: 36px; outline: none; font-family: inherit;
     }
-    .composer-pill textarea::placeholder { color: var(--muted); }
-    .pill-icon {
-      width: 36px; height: 36px; border-radius: 50%; border: none;
-      background: var(--surface-2); color: var(--text); cursor: pointer; flex-shrink: 0;
+    .pill-icon, .pill-send {
+      width: 35px; height: 35px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     }
-    .pill-send {
-      width: 36px; height: 36px; border-radius: 50%; border: none;
-      background: #eceff4; color: #0f1117; cursor: pointer; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-weight: 700;
-    }
+    .pill-icon { background: var(--surface-2); color: var(--text); }
+    .pill-send { background: #eceff4; color: #0f1117; }
     .pill-send:disabled { opacity: 0.4; }
-    .footnote { text-align: center; font-size: 10.5px; color: #64748b; margin-top: 5px; }
+    .footnote { text-align: center; font-size: 10px; color: #64748b; margin-top: 4px; }
 
-    /* Screenshot & STT Cards */
-    .tool-scroll {
-      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
-    }
-    .card h3 { margin: 0 0 6px; font-size: 14.5px; }
-    .card p { margin: 0 0 11px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .tool-scroll { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 14px; }
+    .card h3 { margin: 0 0 6px; font-size: 14px; }
+    .card p { margin: 0 0 10px; font-size: 12px; color: var(--muted); line-height: 1.45; }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
-      color: #fff; border: none; border-radius: 999px; padding: 9px 15px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff;
+      border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .btn-secondary {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 9px 14px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+      border-radius: 999px; padding: 8px 14px; font-size: 12px; cursor: pointer;
     }
     .stt-box {
-      width: 100%; min-height: 130px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); padding: 10px; font-size: 13.5px;
-      font-family: inherit; resize: vertical; outline: none;
+      width: 100%; min-height: 125px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); padding: 10px; font-size: 13px; font-family: inherit; outline: none;
     }
-    .status-line { font-size: 12px; color: var(--accent-cyan); min-height: 18px; margin-top: 8px; }
-    .preview-shot {
-      max-width: 100%; max-height: 220px; border-radius: 12px; display: none; margin-top: 10px;
-      border: 1px solid var(--border);
-    }
+    .status-line { font-size: 12px; color: var(--cyan); min-height: 16px; margin-top: 8px; }
+    .preview-shot { max-width: 100%; max-height: 210px; border-radius: 10px; display: none; margin-top: 10px; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="topbar">
       <div class="model-pill">
-        <div class="sparkle-dot" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" fill="#FFFFFF"/>
+        <div class="star-badge" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" fill="#fff"/>
           </svg>
         </div>
         <span class="brand-name">JTV Go AI</span>
-        <span class="brand-tag">Guide</span>
+        <span class="status-pill" id="planStatusPill">Guide</span>
       </div>
       <div class="top-actions">
-        <button class="ghost-btn" onclick="clearChat()">New chat</button>
+        <button class="ghost-btn" onclick="clearChat()">New</button>
         <button class="ghost-btn" onclick="closeAssistant()">Close</button>
       </div>
     </div>
@@ -245,67 +203,47 @@
       </div>
     </div>
 
-    <!-- Chat Tab -->
     <div id="panel-chat" class="panel active">
       <div class="scroll-area" id="messages"></div>
-
       <div class="composer-shell">
         <div class="attach-preview" id="attachBar">
           <img id="attachThumb" alt="Screenshot" />
-          <span style="flex:1;color:#cbd5e1;" id="attachLabel">Screenshot ready to send</span>
+          <span style="flex:1;color:#cbd5e1;">Screenshot ready</span>
           <button class="ghost-btn" onclick="clearAttachment()">Remove</button>
         </div>
         <div class="composer-pill">
-          <button class="pill-icon" title="Attach screenshot" onclick="pickImage(false)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
-            </svg>
-          </button>
-          <button class="pill-icon" title="Voice prompt" onclick="toggleMicRecord(true)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/>
-            </svg>
-          </button>
-          <textarea id="chatInput" rows="1" placeholder="Ask JTV Go AI anything..."></textarea>
-          <button class="pill-send" id="sendBtn" title="Send" onclick="sendChat()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
-            </svg>
-          </button>
+          <button class="pill-icon" title="Screenshot" onclick="pickImage(false)">&#128247;</button>
+          <button class="pill-icon" title="Voice" onclick="toggleMicRecord(true)">&#127908;</button>
+          <textarea id="chatInput" rows="1" placeholder="Ask in English, हिन्दी, or বাংলা..."></textarea>
+          <button class="pill-send" id="sendBtn" title="Send" onclick="sendChat()">&#10148;</button>
         </div>
-        <div class="footnote">JTV Go public UI help · Screenshots &amp; free Audio-to-Text supported</div>
+        <div class="footnote">JTV Go public help · English / हिन्दी / বাংলা · Screenshots &amp; Voice</div>
       </div>
     </div>
 
-    <!-- Screenshot Help Tab -->
     <div id="panel-shot" class="panel">
       <div class="tool-scroll">
         <div class="card">
           <h3>Screenshot Help</h3>
-          <p>Attach a screenshot from JTV Go (error message, login prompt, settings, or player) to get clear UI steps.</p>
-          <div class="btn-row">
-            <button class="btn-primary" onclick="pickImage(true)">Choose Screenshot</button>
-          </div>
-          <img id="shotTabPreview" class="preview-shot" alt="Selected screenshot" />
+          <p>Attach a screenshot from JTV Go (error, login, settings, or player) to get exact tap steps.</p>
+          <button class="btn-primary" onclick="pickImage(true)">Choose Screenshot</button>
+          <img id="shotTabPreview" class="preview-shot" alt="Screenshot" />
         </div>
         <div class="card">
-          <h3>Quick Analysis Prompts</h3>
-          <p>Choose an action after picking a screenshot:</p>
+          <h3>Quick Actions</h3>
           <div class="btn-row">
-            <button class="btn-secondary" onclick="analyzeScreenshot('Explain what is on this JTV Go screen and what button to tap next.')">What to tap next?</button>
-            <button class="btn-secondary" onclick="analyzeScreenshot('Why is this error appearing in JTV Go and how do I fix it?')">Fix this error</button>
-            <button class="btn-secondary" onclick="analyzeScreenshot('Guide me through activation, Custom ID, or renewal on this screen.')">Renewal steps</button>
+            <button class="btn-secondary" onclick="analyzeScreenshot('Explain what is on this JTV Go screen and what to tap next.')">What to tap next?</button>
+            <button class="btn-secondary" onclick="analyzeScreenshot('Why is this error shown in JTV Go and how do I fix it?')">Fix error</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Audio to Text Tab -->
     <div id="panel-stt" class="panel">
       <div class="tool-scroll">
         <div class="card">
           <h3>Free Audio-to-Text Converter</h3>
-          <p>Record voice directly from your microphone or select an audio file (.mp3, .wav, .m4a, .ogg, .webm) to transcribe cleanly.</p>
+          <p>Record mic audio or choose an audio file (.mp3, .wav, .m4a, .ogg, .webm) to transcribe speech free.</p>
           <div class="btn-row">
             <button class="btn-primary" id="recBtn" onclick="toggleMicRecord(false)">Start Recording</button>
             <button class="btn-secondary" onclick="pickAudioFile()">Choose Audio File</button>
@@ -314,10 +252,10 @@
         </div>
         <div class="card">
           <h3>Transcript</h3>
-          <textarea id="sttResult" class="stt-box" placeholder="Your converted text will appear here..."></textarea>
-          <div class="btn-row" style="margin-top:10px;">
-            <button class="btn-secondary" onclick="copyTranscript()">Copy Text</button>
-            <button class="btn-primary" onclick="sendTranscriptToChat()">Ask AI with This</button>
+          <textarea id="sttResult" class="stt-box" placeholder="Transcribed text appears here..."></textarea>
+          <div class="btn-row" style="margin-top:9px;">
+            <button class="btn-secondary" onclick="copyTranscript()">Copy</button>
+            <button class="btn-primary" onclick="sendTranscriptToChat()">Ask AI</button>
           </div>
         </div>
       </div>
@@ -329,120 +267,113 @@
 
   <script>
     const pendingCallbacks = {};
-    let reqCounter = 1;
-    let attachedImageBase64 = null;
-    let attachedImageMime = "image/jpeg";
-    let localDocs = [];
-    let isRecordingMic = false;
-    let goToShotAfterPick = false;
+    let reqCounter = 1, attachedImageBase64 = null, attachedImageMime = "image/jpeg";
+    let localDocs = [], isRecordingMic = false, goToShotAfterPick = false;
+    let userPlan = { hasUserId: false, isSubscribed: false, remainingDays: 0 };
 
-    const STAR_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" fill="#FFFFFF"/></svg>`;
-
+    const STAR_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z" fill="#fff"/></svg>`;
     function hasBridge() { return typeof window.JtvAiBridge !== "undefined"; }
-
-    function esc(s) {
-      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    }
+    function esc(s) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
     function formatRich(text) {
-      const lines = esc(text).split("\n");
       let html = "", inList = false;
-      for (let raw of lines) {
-        let line = raw.trim();
+      for (let raw of esc(text).split("\n")) {
+        const line = raw.trim();
         if (/^###\s+/.test(line)) {
           if (inList) { html += "</ul>"; inList = false; }
           html += `<h4>${inlineFmt(line.replace(/^###\s+/, ""))}</h4>`;
-        } else if (/^[-*]\s+/.test(line)) {
+        } else if (/^[-*]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
           if (!inList) { html += "<ul>"; inList = true; }
           html += `<li>${inlineFmt(line.replace(/^[-*]\s+/, ""))}</li>`;
-        } else if (/^\d+\.\s+/.test(line)) {
-          if (!inList) { html += "<ul>"; inList = true; }
-          html += `<li>${inlineFmt(line)}</li>`;
         } else {
           if (inList) { html += "</ul>"; inList = false; }
-          html += line ? `<div>${inlineFmt(line)}</div>` : `<div style="height:6px;"></div>`;
+          html += line ? `<div>${inlineFmt(line)}</div>` : `<div style="height:5px;"></div>`;
         }
       }
       if (inList) html += "</ul>";
       return html;
     }
+    function inlineFmt(s) { return s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>"); }
 
-    function inlineFmt(s) {
-      return s
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/`([^`]+)`/g, "<code>$1</code>");
-    }
-
-    function removeHero() {
-      const h = document.getElementById("welcomeHero");
-      if (h) h.remove();
-    }
+    window.__setJtvPlanContext = function (ctx) {
+      if (!ctx) return;
+      userPlan = ctx;
+      const pill = document.getElementById("planStatusPill");
+      if (ctx.isSubscribed) pill.textContent = ctx.remainingDays > 0 ? `${ctx.remainingDays}d left` : "Active";
+      else pill.textContent = "Free Plan";
+      renderHero();
+    };
 
     function renderHero() {
       const box = document.getElementById("messages");
-      box.innerHTML = `
+      if (box.querySelector(".turn-user")) return;
+      let banner = "";
+      if (!userPlan.isSubscribed) {
+        const label = userPlan.hasUserId ? "Renew Plan" : "Add User ID";
+        const action = userPlan.hasUserId ? "open_renew" : "open_userid";
+        const msg = userPlan.hasUserId
+          ? "Unlock Movies, Sports & Multi Play by renewing your plan."
+          : "Add your Custom ID & renew to unlock Sports, Movies & Multi Play.";
+        banner = `<div class="plan-banner visible"><span>${esc(msg)}</span><button class="plan-cta" onclick="runAppAction('${action}')">${label}</button></div>`;
+      } else if (userPlan.remainingDays <= 2) {
+        banner = `<div class="plan-banner visible"><span>Your plan has ${userPlan.remainingDays} day(s) left. Renew now to avoid interruption.</span><button class="plan-cta" onclick="runAppAction('open_renew')">Renew Now</button></div>`;
+      }
+
+      box.innerHTML = banner + `
         <div class="welcome-hero" id="welcomeHero">
           <div class="hero-star">${STAR_SVG}</div>
           <div class="hero-title">How can I help with JTV Go?</div>
-          <div class="hero-sub">Ask about Multi Play, Jio SIM login, renewal, playback errors, screenshots, or speech-to-text.</div>
+          <div class="hero-sub">Ask in English, हिन्दी or বাংলা about validity, Multi Play, Jio login privacy, filters, card size or Modern/Legacy mode.</div>
           <div class="prompt-grid">
-            <button class="prompt-card" onclick="quickAsk('How do subscribed users enable Multi Play?')">
-              <strong>Enable Multi Play</strong>
-              <span>Unlock backup server failover</span>
+            <button class="prompt-card" onclick="quickAsk('How many days do I have left and what can I see?')">
+              <strong>My Days &amp; Access</strong><span>Check validity &amp; unlocked tabs</span>
             </button>
-            <button class="prompt-card" onclick="quickAsk('How do I log in with Jio SIM or OTP?')">
-              <strong>Jio SIM &amp; OTP Login</strong>
-              <span>One-tap SIM or number login</span>
+            <button class="prompt-card" onclick="quickAsk('I want to renew or recharge my plan')">
+              <strong>Renew / Recharge</strong><span>Open User ID or Renew panel</span>
             </button>
-            <button class="prompt-card" onclick="quickAsk('How do I enter my Custom ID or renew in JTV Go?')">
-              <strong>Activate or Renew</strong>
-              <span>Custom ID, Refetch &amp; Renew</span>
+            <button class="prompt-card" onclick="quickAsk('How do I change card size, filters, or switch Modern vs Legacy mode?')">
+              <strong>Filters, Size &amp; Mode</strong><span>Tile size, Modern/Legacy UI</span>
             </button>
-            <button class="prompt-card" onclick="switchTab('stt')">
-              <strong>Audio to Text</strong>
-              <span>Free voice &amp; file transcription</span>
+            <button class="prompt-card" onclick="quickAsk('Is it safe to log in with Jio inside JTV Go?')">
+              <strong>Jio SIM &amp; Safety</strong><span>Device-only local storage</span>
             </button>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
-    function addUserTurn(text, imgDataUrl) {
-      removeHero();
+    function runAppAction(act) {
+      if (hasBridge() && JtvAiBridge.performAction) JtvAiBridge.performAction(act);
+    }
+
+    function addUserTurn(text, imgUrl) {
+      const h = document.getElementById("welcomeHero"); if (h) h.remove();
       const box = document.getElementById("messages");
-      const wrap = document.createElement("div");
-      wrap.className = "turn-user";
-      const pill = document.createElement("div");
-      pill.className = "user-pill";
-      let html = "";
-      if (imgDataUrl) html += `<img class="thumb" src="${imgDataUrl}" alt="Attached" />`;
-      html += `<div>${esc(text).replace(/\n/g, "<br/>")}</div>`;
-      pill.innerHTML = html;
-      wrap.appendChild(pill);
-      box.appendChild(wrap);
-      box.scrollTop = box.scrollHeight;
+      const wrap = document.createElement("div"); wrap.className = "turn-user";
+      const pill = document.createElement("div"); pill.className = "user-pill";
+      pill.innerHTML = (imgUrl ? `<img class="thumb" src="${imgUrl}" alt="Attached" />` : "") + `<div>${esc(text).replace(/\n/g,"<br/>")}</div>`;
+      wrap.appendChild(pill); box.appendChild(wrap); box.scrollTop = box.scrollHeight;
     }
 
     function addBotThinking() {
-      removeHero();
+      const h = document.getElementById("welcomeHero"); if (h) h.remove();
       const box = document.getElementById("messages");
-      const wrap = document.createElement("div");
-      wrap.className = "turn-bot";
-      wrap.innerHTML = `<div class="bot-avatar">${STAR_SVG}</div><div class="bot-body"><div class="dots"><i></i><i></i><i></i></div></div>`;
-      box.appendChild(wrap);
-      box.scrollTop = box.scrollHeight;
+      const wrap = document.createElement("div"); wrap.className = "turn-bot";
+      wrap.innerHTML = `<div class="star-badge" style="margin-top:2px;">${STAR_SVG}</div><div class="bot-body"><div class="dots"><i></i><i></i><i></i></div></div>`;
+      box.appendChild(wrap); box.scrollTop = box.scrollHeight;
       return wrap.querySelector(".bot-body");
     }
 
-    function fillBotReply(bodyEl, answerText, sources) {
-      let meta = `<div class="bot-meta">`;
-      if (sources && sources.length) {
-        meta += sources.map(s => `<span class="src-chip">${esc(s)}</span>`).join("");
+    function fillBotReply(bodyEl, answerText, sources, action, actionLabel) {
+      let extra = "";
+      if (action) {
+        const lbl = actionLabel || (action === "open_userid" ? "Open User ID Panel" : "Open Recharge / Renew");
+        extra += `<div class="action-row"><button class="action-btn" onclick="runAppAction(${JSON.stringify(action)})">${esc(lbl)}</button></div>`;
       }
-      meta += `<button class="copy-mini" onclick="copyTextValue(${JSON.stringify(answerText)})">Copy</button></div>`;
-      bodyEl.innerHTML = formatRich(answerText) + meta;
-      const box = document.getElementById("messages");
-      box.scrollTop = box.scrollHeight;
+      extra += `<div class="bot-meta">`;
+      if (sources && sources.length) extra += sources.map(s => `<span class="src-chip">${esc(s)}</span>`).join("");
+      extra += `<button class="copy-mini" onclick="copyTextValue(${JSON.stringify(answerText)})">Copy</button></div>`;
+      bodyEl.innerHTML = formatRich(answerText) + extra;
+      document.getElementById("messages").scrollTop = document.getElementById("messages").scrollHeight;
     }
 
     function copyTextValue(val) {
@@ -450,121 +381,64 @@
       else if (navigator.clipboard) navigator.clipboard.writeText(val);
     }
 
-    function clearChat() {
-      clearAttachment();
-      renderHero();
-    }
-
-    function closeAssistant() {
-      if (hasBridge() && JtvAiBridge.closeAssistant) JtvAiBridge.closeAssistant();
-    }
-
+    function clearChat() { clearAttachment(); document.getElementById("messages").innerHTML = ""; renderHero(); }
+    function closeAssistant() { if (hasBridge() && JtvAiBridge.closeAssistant) JtvAiBridge.closeAssistant(); }
     function switchTab(tab) {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
     }
-
     function clearAttachment() {
       attachedImageBase64 = null;
       document.getElementById("attachBar").classList.remove("visible");
       document.getElementById("shotTabPreview").style.display = "none";
     }
-
-    function setAttachment(mime, base64Data) {
-      attachedImageMime = mime || "image/jpeg";
-      attachedImageBase64 = base64Data;
-      const url = `data:${attachedImageMime};base64,${attachedImageBase64}`;
-      document.getElementById("attachThumb").src = url;
-      document.getElementById("attachBar").classList.add("visible");
-      const shotImg = document.getElementById("shotTabPreview");
-      shotImg.src = url;
-      shotImg.style.display = "block";
+    function setAttachment(mime, b64) {
+      attachedImageMime = mime || "image/jpeg"; attachedImageBase64 = b64;
+      const url = `data:${attachedImageMime};base64,${b64}`;
+      document.getElementById("attachThumb").src = url; document.getElementById("attachBar").classList.add("visible");
+      const si = document.getElementById("shotTabPreview"); si.src = url; si.style.display = "block";
     }
+    function pickImage(stay) { goToShotAfterPick = !!stay; if (hasBridge() && JtvAiBridge.pickImage) JtvAiBridge.pickImage(); else document.getElementById("imgPicker").click(); }
+    function pickAudioFile() { if (hasBridge() && JtvAiBridge.pickAudio) JtvAiBridge.pickAudio(); else document.getElementById("audPicker").click(); }
 
-    function pickImage(stayOnShotTab) {
-      goToShotAfterPick = !!stayOnShotTab;
-      if (hasBridge() && JtvAiBridge.pickImage) JtvAiBridge.pickImage();
-      else document.getElementById("imgPicker").click();
-    }
-
-    function pickAudioFile() {
-      if (hasBridge() && JtvAiBridge.pickAudio) JtvAiBridge.pickAudio();
-      else document.getElementById("audPicker").click();
-    }
-
-    document.getElementById("imgPicker").addEventListener("change", function (e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const res = String(reader.result || "");
-        const idx = res.indexOf("base64,");
-        if (idx >= 0) setAttachment(file.type || "image/jpeg", res.slice(idx + 7));
-      };
-      reader.readAsDataURL(file); e.target.value = "";
+    document.getElementById("imgPicker").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { const s = String(r.result||""), i = s.indexOf("base64,"); if (i>=0) setAttachment(f.type, s.slice(i+7)); };
+      r.readAsDataURL(f); e.target.value = "";
     });
-
-    document.getElementById("audPicker").addEventListener("change", function (e) {
-      const file = e.target.files[0]; if (!file) return;
+    document.getElementById("audPicker").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
       document.getElementById("sttStatus").textContent = "Transcribing audio...";
-      const reader = new FileReader();
-      reader.onload = () => {
-        const res = String(reader.result || "");
-        const idx = res.indexOf("base64,");
-        if (idx >= 0) runStt(file.type || "audio/mp4", res.slice(idx + 7), file.name || "audio.m4a");
-      };
-      reader.readAsDataURL(file); e.target.value = "";
+      const r = new FileReader(); r.onload = () => { const s = String(r.result||""), i = s.indexOf("base64,"); if (i>=0) runStt(f.type||"audio/mp4", s.slice(i+7), f.name||"audio.m4a"); };
+      r.readAsDataURL(f); e.target.value = "";
     });
 
     const inputEl = document.getElementById("chatInput");
-    inputEl.addEventListener("input", () => {
-      inputEl.style.height = "auto";
-      inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + "px";
-    });
-    inputEl.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); }
-    });
+    inputEl.addEventListener("input", () => { inputEl.style.height="auto"; inputEl.style.height=Math.min(inputEl.scrollHeight,100)+"px"; });
+    inputEl.addEventListener("keydown", (e) => { if (e.key==="Enter" && !e.shiftKey) { e.preventDefault(); sendChat(); } });
 
     function callBridgeAsync(fnName, payloadJson, cb) {
-      const reqId = "r_" + (reqCounter++);
-      pendingCallbacks[reqId] = cb;
-      if (hasBridge() && typeof JtvAiBridge[fnName] === "function") {
-        JtvAiBridge[fnName](reqId, payloadJson);
-      } else {
-        setTimeout(() => window.__onJtvAiResponse(reqId, JSON.stringify({ ok: false, error: "Live AI and STT run inside JTV Go mobile." })), 50);
-      }
+      const reqId = "r_" + (reqCounter++); pendingCallbacks[reqId] = cb;
+      if (hasBridge() && typeof JtvAiBridge[fnName] === "function") JtvAiBridge[fnName](reqId, payloadJson);
+      else setTimeout(() => window.__onJtvAiResponse(reqId, JSON.stringify({ ok: false, error: "Live AI runs inside JTV Go." })), 40);
     }
-
-    window.__onJtvAiResponse = function (reqId, jsonStr) {
-      const cb = pendingCallbacks[reqId];
-      if (!cb) return;
-      delete pendingCallbacks[reqId];
+    window.__onJtvAiResponse = (reqId, jsonStr) => {
+      const cb = pendingCallbacks[reqId]; if (!cb) return; delete pendingCallbacks[reqId];
       try { cb(JSON.parse(jsonStr)); } catch (e) { cb({ ok: false, error: String(e) }); }
     };
-
-    window.__onJtvImagePicked = function (mime, base64Data) {
-      setAttachment(mime, base64Data);
-      if (!goToShotAfterPick) switchTab("chat");
-    };
-
-    window.__onJtvSttStatus = function (msg) {
+    window.__onJtvImagePicked = (mime, b64) => { setAttachment(mime, b64); if (!goToShotAfterPick) switchTab("chat"); };
+    window.__onJtvSttStatus = (msg) => {
       document.getElementById("sttStatus").textContent = msg || "";
-      if (!document.getElementById("panel-stt").classList.contains("active")) {
-        document.getElementById("chatInput").placeholder = msg || "Ask JTV Go AI anything...";
-      }
+      if (!document.getElementById("panel-stt").classList.contains("active")) inputEl.placeholder = msg || "Ask in English, हिन्दी, or বাংলা...";
     };
-
-    window.__onJtvSttResult = function (text, isError) {
-      document.getElementById("sttStatus").textContent = isError ? text : "Transcription ready.";
-      document.getElementById("chatInput").placeholder = "Ask JTV Go AI anything...";
-      if (!isError && text) {
+    window.__onJtvSttResult = (text, isErr) => {
+      document.getElementById("sttStatus").textContent = isErr ? text : "Transcription ready.";
+      inputEl.placeholder = "Ask in English, हिन्दी, or বাংলা...";
+      if (!isErr && text) {
         document.getElementById("sttResult").value = text;
-        if (!document.getElementById("panel-stt").classList.contains("active")) {
-          const inp = document.getElementById("chatInput");
-          inp.value = (inp.value ? inp.value + " " : "") + text;
-        }
+        if (!document.getElementById("panel-stt").classList.contains("active")) inputEl.value = (inputEl.value ? inputEl.value + " " : "") + text;
       }
-      isRecordingMic = false;
-      document.getElementById("recBtn").textContent = "Start Recording";
+      isRecordingMic = false; document.getElementById("recBtn").textContent = "Start Recording";
     };
 
     function sendChat(overrideText) {
@@ -572,36 +446,21 @@
       if (!text && !attachedImageBase64) return;
       const question = text || "Explain this JTV Go screenshot in simple UI steps.";
       const imgUrl = attachedImageBase64 ? `data:${attachedImageMime};base64,${attachedImageBase64}` : null;
-      const imgB64 = attachedImageBase64;
-      const imgMime = attachedImageMime;
-
+      const imgB64 = attachedImageBase64, imgMime = attachedImageMime;
       if (overrideText === undefined) { inputEl.value = ""; inputEl.style.height = "auto"; }
-      clearAttachment();
-      switchTab("chat");
-
+      clearAttachment(); switchTab("chat");
       addUserTurn(question, imgUrl);
       const botBody = addBotThinking();
       document.getElementById("sendBtn").disabled = true;
 
-      callBridgeAsync("askAi", JSON.stringify({
-        query: question, imageBase64: imgB64 || "", imageMime: imgMime || ""
-      }), (res) => {
+      callBridgeAsync("askAi", JSON.stringify({ query: question, imageBase64: imgB64||"", imageMime: imgMime||"" }), (res) => {
         document.getElementById("sendBtn").disabled = false;
-        if (res && res.ok) {
-          fillBotReply(botBody, res.answer || "No answer returned.", res.sources || []);
-        } else {
-          const fallback = searchDocsFallback(question);
-          fillBotReply(botBody, fallback || (res && res.error) || "Unable to reach AI right now.", []);
-        }
+        if (res && res.ok) fillBotReply(botBody, res.answer || "", res.sources || [], res.action || "", res.actionLabel || "");
+        else fillBotReply(botBody, (res && res.error) || "Unable to reach AI right now.", [], "", "");
       });
     }
-
     function quickAsk(q) { sendChat(q); }
-
-    function analyzeScreenshot(promptText) {
-      if (!attachedImageBase64) { pickImage(true); return; }
-      sendChat(promptText);
-    }
+    function analyzeScreenshot(p) { if (!attachedImageBase64) { pickImage(true); return; } sendChat(p); }
 
     function toggleMicRecord(fromChat) {
       const btn = document.getElementById("recBtn");
@@ -610,52 +469,22 @@
         btn.textContent = isRecordingMic ? "Stop Recording" : "Start Recording";
         const msg = isRecordingMic ? "Listening... tap mic again to stop." : "Transcribing voice...";
         document.getElementById("sttStatus").textContent = msg;
-        if (fromChat) document.getElementById("chatInput").placeholder = msg;
+        if (fromChat) inputEl.placeholder = msg;
         JtvAiBridge.toggleRecording();
-      } else {
-        document.getElementById("sttStatus").textContent = "Microphone recording works inside the JTV Go mobile app.";
-      }
+      } else document.getElementById("sttStatus").textContent = "Microphone recording works inside JTV Go mobile.";
     }
-
-    function runStt(mime, base64Audio, fileName) {
-      callBridgeAsync("transcribeAudio", JSON.stringify({ mime, base64: base64Audio, fileName }), (res) => {
+    function runStt(mime, b64, name) {
+      callBridgeAsync("transcribeAudio", JSON.stringify({ mime, base64: b64, fileName: name }), (res) => {
         if (res && res.ok) window.__onJtvSttResult(res.text || "", false);
         else window.__onJtvSttResult((res && res.error) || "Transcription failed.", true);
       });
     }
+    function copyTranscript() { const v = document.getElementById("sttResult").value; if (v) { copyTextValue(v); document.getElementById("sttStatus").textContent = "Copied."; } }
+    function sendTranscriptToChat() { const v = document.getElementById("sttResult").value.trim(); if (v) { inputEl.value = v; switchTab("chat"); } }
 
-    function copyTranscript() {
-      const val = document.getElementById("sttResult").value;
-      if (!val) return;
-      copyTextValue(val);
-      document.getElementById("sttStatus").textContent = "Copied to clipboard.";
-    }
-
-    function sendTranscriptToChat() {
-      const val = document.getElementById("sttResult").value.trim();
-      if (!val) return;
-      inputEl.value = val;
-      switchTab("chat");
-    }
-
-    function searchDocsFallback(q) {
-      if (!localDocs.length) return "";
-      const words = q.toLowerCase().split(/\W+/).filter(w => w.length > 2);
-      let best = null, bestScore = 0;
-      for (const d of localDocs) {
-        const hay = (d.title + " " + d.content + " " + (d.keywords || []).join(" ")).toLowerCase();
-        let score = 0;
-        for (const w of words) if (hay.includes(w)) score++;
-        if (score > bestScore) { bestScore = score; best = d; }
-      }
-      return best ? `**${best.title}**\n${best.content}` : "";
-    }
-
-    fetch("./docs.json").then(r => r.json()).then(d => {
-      if (d && Array.isArray(d.docs)) localDocs = d.docs;
-    }).catch(() => {});
-
-    renderHero();
+    if (hasBridge() && JtvAiBridge.getPlanStatusJson) {
+      try { window.__setJtvPlanContext(JSON.parse(JtvAiBridge.getPlanStatusJson())); } catch (_) {}
+    } else { renderHero(); }
   </script>
 </body>
 </html>
