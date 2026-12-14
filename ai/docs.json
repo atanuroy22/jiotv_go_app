@@ -1,7 +1,7 @@
 {
   "version": 4,
   "appName": "JTV Go",
-  "scope": "public_ui_guide_only",
+  "scope": "anything",
   "docs": [
     {
       "id": "app_overview",
