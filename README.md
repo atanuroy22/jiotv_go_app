@@ -48,7 +48,7 @@
 
 ### Step 2A: Install from Android Phone — Easiest, No PC (`Apps2Samsung`)
 For **2020+ Samsung TVs**, no computer is required:
-1. On your phone (same Wi-Fi as TV), install **[Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung)**.
+1. On your phone (same Wi-Fi as TV), install **[Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases/latest)**.
 2. Download `com.jtvgo.tv.tizen.wgt` from [Releases](https://github.com/atanuroy22/jiotv_go_app/releases/latest) to your phone.
 3. Open **Apps2Samsung**, connect to your TV's IP address (**Settings → General → Network → Network Status**).
 4. Pick the downloaded `.wgt` file and tap **Install**.
