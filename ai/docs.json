@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "appName": "JTV Go",
   "scope": "public_ui_guide_only",
   "docs": [
@@ -7,7 +7,7 @@
       "id": "app_overview",
       "title": "JTV Go Overview & Subscribed Features",
       "keywords": ["overview", "jtv go", "features", "what can i see", "premium", "subscribe", "subscribed", "free", "unlocked"],
-      "content": "JTV Go unifies Live TV, Free Jio, Live Events (Sports), Movies, Series, and TG Box on Android TV and Mobile. Free users can watch Live TV servers like Free Jio and add custom playlists. Subscribed users unlock: Live Events / Live Sports & highlights, Movies, Series, DramaBox, Multi Play automatic backup failover, Hidden Servers manager, and Logs in Settings. Xstream pack users also unlock Xstream, Hotstar, Zee5, Sun, SonyLIV, and TG Box inside Extra Servers."
+      "content": "JTV Go unifies Live TV, Free Jio, Live Events (Sports), Movies, Series, and TG Box on Android TV and Mobile. Free users can watch Live TV servers like Free Jio and add custom playlists. Subscribed users unlock Live Events, Movies, Series, DramaBox, Multi Play, Extra Servers, Hidden Servers, and Logs in Settings."
     },
     {
       "id": "recharge_activation",
@@ -43,19 +43,19 @@
       "id": "movies_series_downloads",
       "title": "Movies, Series & Download Quality Picker",
       "keywords": ["movie", "series", "episode", "download", "quality", "size", "player"],
-      "content": "Open Movies, DramaBox, Xstream, Hotstar, Zee5, Sun, or SonyLIV from Home (for subscribers) to browse movies, shows, live streams, and series episodes. The Download option is enabled by default on supported titles: on mobile, tapping Download opens a Quality & File Size picker (e.g., 480p, 720p, 1080p) before downloading."
+      "content": "Open Movies, DramaBox, or Extra Servers from Home to browse movies, shows, and episodes. On mobile, tap Download on supported titles to choose a quality and download."
     },
     {
       "id": "sonyliv_xstream_partner",
-      "title": "SonyLIV & the Xstream Partner Toggle",
-      "keywords": ["sonyliv", "sony liv", "sony", "sliv", "xstream partner", "partner toggle", "extra servers", "unchecked"],
-      "content": "SonyLIV is available for Xstream pack users inside Home -> Settings -> Extra Servers (it is unchecked by default, so enable the SonyLIV checkbox to show it on Home). Inside SonyLIV, open the filter/settings panel to find the 'Xstream Partner' toggle (ON by default): ON shows and plays SonyLIV content through your active Xstream partner pack; OFF switches to your logged-in standalone SonyLIV account and its official tabs (Home, Movies, TV Shows, Originals, Sports). Resetting filters turns 'Xstream Partner' back ON."
+      "title": "Finding SonyLIV & Switching Modes",
+      "keywords": ["sonyliv", "sony liv", "sony", "toggle", "extra servers"],
+      "content": "To show SonyLIV on Home, go to Home -> Settings -> Extra Servers and turn on SonyLIV. Inside SonyLIV, open the filter/settings panel to switch the 'Xstream Partner' toggle on or off."
     },
     {
       "id": "tgbox_search",
-      "title": "TG Box Search & Scrollable Suggestions",
-      "keywords": ["tg box", "tgbox", "search", "suggestions", "scroll", "d-pad", "remote", "tv focus"],
-      "content": "Open TG Box from Home (available for Xstream pack users) and tap the Search icon in the top bar to search titles. Search suggestions now appear in a compact scrollable list with clear D-pad/remote focus highlights so you can easily navigate and pick a suggestion on Android TV and mobile."
+      "title": "Searching in TG Box",
+      "keywords": ["tg box", "tgbox", "search", "suggestions"],
+      "content": "Open TG Box from Home and tap the Search icon at the top. Scroll through the suggestion list using touch or your TV remote and select a title."
     },
     {
       "id": "home_controls_player",
