@@ -88,6 +88,17 @@
   .plan ul { list-style:none; padding:0; margin:0 0 18px; font-size:13px; color:#cbd5e1; }
   .plan li { margin:5px 0; }
   .plan li::before { content:"\2713 "; color:var(--accent2); font-weight:700; }
+  .price-break {
+    display:inline-block;
+    margin:-4px 0 12px;
+    padding:4px 10px;
+    border-radius:8px;
+    background:rgba(34,197,94,0.14);
+    border:1px solid rgba(34,197,94,0.35);
+    color:#86efac;
+    font-size:12px;
+    font-weight:600;
+  }
   .btn {
     display:inline-block;
     width:100%;
@@ -111,6 +122,108 @@
     color:#bfdbfe;
     font-size:13px;
   }
+  .extra-link {
+    background:rgba(34,197,94,0.14);
+    border:1px solid rgba(34,197,94,0.45);
+    color:#86efac;
+    border-radius:7px;
+    padding:2px 9px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    margin-left:4px;
+  }
+  .extra-link:hover { background:rgba(34,197,94,0.24); }
+  .modal-bg {
+    position:fixed;
+    inset:0;
+    background:rgba(2,6,23,0.78);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:100;
+  }
+  .modal-bg.open { display:flex; }
+  .modal {
+    width:100%;
+    max-width:560px;
+    max-height:80vh;
+    overflow-y:auto;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+  }
+  .modal-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .modal-head h3 { margin:0; font-size:17px; }
+  .close-btn {
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:8px;
+    padding:5px 10px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:700;
+  }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip {
+    background:var(--bg);
+    border:1px solid var(--border);
+    color:#e2e8f0;
+    border-radius:999px;
+    padding:5px 12px;
+    font-size:12.5px;
+    font-weight:600;
+  }
+  .tg-card {
+    margin-top:26px;
+    padding:20px 22px;
+    border-radius:16px;
+    background:linear-gradient(135deg,rgba(34,158,217,0.18) 0%,rgba(17,24,39,0.95) 65%);
+    border:1px solid rgba(34,158,217,0.4);
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .tg-info { display:flex; align-items:center; gap:14px; min-width:220px; flex:1; }
+  .tg-icon {
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:#229ed9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 8px 20px rgba(34,158,217,0.35);
+  }
+  .tg-info h3 { margin:0 0 3px; font-size:16px; color:#fff; }
+  .tg-info p { margin:0; font-size:13px; color:#cbd5e1; }
+  .tg-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#229ed9;
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
+    padding:11px 18px;
+    border-radius:11px;
+    white-space:nowrap;
+    box-shadow:0 6px 18px rgba(34,158,217,0.3);
+  }
+  .tg-btn:hover { background:#1d8ec4; }
   footer {
     margin-top:40px;
     text-align:center;
@@ -155,51 +268,132 @@
     Looking for standalone IPTV playlist plans? <a href="plans.html" style="color:#fff;font-weight:600">View IPTV Plans &rarr;</a>
   </div>
 
-  <footer>
-    Need help or custom duration? <a href="https://t.me/atanu_roy?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20app%20plans." target="_blank" rel="noopener">Contact us on Telegram</a>.
-  </footer>
+  <div class="tg-card">
+    <div class="tg-info">
+      <div class="tg-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      </div>
+      <div>
+        <h3>Need Setup Help or Quick Updates?</h3>
+        <p>Join our Telegram for step-by-step guides, latest releases &amp; fast support.</p>
+      </div>
+    </div>
+    <a class="tg-btn" href="https://t.me/atanu_support" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      View Guide &amp; Support
+    </a>
+  </div>
+</div>
+
+<div class="modal-bg" id="extraModal" onclick="if(event.target===this) closeExtraModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Xtream Partner Packs</h3>
+      <button class="close-btn" onclick="closeExtraModal()">&times;</button>
+    </div>
+    <div class="chips" id="extraPackList"></div>
+  </div>
 </div>
 
 <script>
 const TELEGRAM_USER = "atanu_roy";
+const DOWNLOAD_URL = "https://github.com/atanuroy22/jiotv_go_app/releases/latest";
+const XSTREAM_PACKS = [
+  "SonyLIV",
+  "Lionsgate",
+  "Hungama",
+  "Eros Now",
+  "ShemarooMe",
+  "Epic ON",
+  "DocuBay",
+  "ShortsTV",
+  "Aha",
+  "Chaupal",
+  "ETV Win",
+  "Klikk",
+  "ManoramaMAX",
+  "NammaFlix",
+  "Addatimes",
+  "Ultra",
+  "Raj Digital",
+  "PlayFlix",
+  "TimesPlay",
+  "Chanajor",
+  "Jojo",
+  "Fridaay",
+  "SwiftTV",
+  "RunnTV",
+  "Hotstar",
+  "ZEE5",
+  "SunNXT",
+];
 const PLANS = [
   {
     name: "Free",
-    daysText: "Basic access",
+    daysText: "No subscription needed",
     priceLabel: "Free",
     suffix: "/ forever",
+    breakdown: "",
     tag: "Free",
     cls: "",
     btnCls: "sec",
-    btnText: "Claim Free Plan",
-    msg: "Hi, I want to use the Free app plan.",
-    perks: ["Basic app access", "TV & mobile ready", "No payment required"],
+    btnText: "Download App",
+    href: DOWNLOAD_URL,
+    perks: [
+      "Free Jio",
+      "YouTube",
+    ],
   },
   {
     name: "Lite (Normal Pack)",
-    daysText: "30 days validity",
+    daysText: "30 days validity \u2022 Base pack",
     priceLabel: "\u20B940",
     suffix: "/ month",
-    tag: "Most Popular",
-    cls: "popular",
-    btnCls: "",
-    btnText: "Claim Lite Plan",
-    msg: "Hi, I want to claim the Lite (Normal Pack) (\u20B940 / month).",
-    perks: ["Full normal pack access", "TV & mobile ready", "Instant renewal", "Direct support"],
+    breakdown: "",
+    tag: "",
+    cls: "",
+    btnCls: "sec",
+    btnText: "Download App",
+    href: DOWNLOAD_URL,
+    perks: [
+      "Free Jio",
+      "YouTube",
+      "Live Sports Events",
+      "MVBox & DramaBox",
+      "Up to 2 devices",
+    ],
   },
   {
     name: "Extream Pack",
-    daysText: "30 days add-on \u2022 Requires normal pack",
-    priceLabel: "\u20B950",
+    daysText: "30 days validity \u2022 Lite + Extream",
+    priceLabel: "\u20B990",
     suffix: "/ month",
-    tag: "Add-on",
-    cls: "extra",
-    btnCls: "green",
-    btnText: "Claim Extream Pack",
-    msg: "Hi, I want to add the Extream Pack (\u20B950 / month) to my plan.",
-    perks: ["Xtream, Hotstar, Zee5, Sun", "18+ Live channels", "Requires normal pack", "Direct support"],
+    breakdown: "\u20B940 Lite + \u20B950 Extream",
+    tag: "Most Popular",
+    cls: "popular",
+    btnCls: "",
+    btnText: "Download App",
+    href: DOWNLOAD_URL,
+    perks: [
+      "Free Jio",
+      "YouTube",
+      "Live Sports Events",
+      "MVBox & DramaBox",
+      `Xtream <button type="button" class="extra-link" onclick="openExtraModal()">Extra (${XSTREAM_PACKS.length} packs)</button>`,
+      "TMBox & TG Box",
+      "18+ Live",
+      "Up to 3 devices",
+    ],
   },
 ];
+
+function openExtraModal() {
+  document.getElementById("extraModal").classList.add("open");
+}
+function closeExtraModal() {
+  document.getElementById("extraModal").classList.remove("open");
+}
+document.getElementById("extraPackList").innerHTML = XSTREAM_PACKS.map((n) => `<span class="chip">${n}</span>`).join("");
 
 const tgLink = (msg) => `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(msg)}`;
 
@@ -210,9 +404,10 @@ document.getElementById("plans").innerHTML = PLANS.map((p) => `
       <div class="name">${p.name}</div>
       <div class="days">${p.daysText}</div>
       <div class="price">${p.priceLabel} <span>${p.suffix}</span></div>
+      ${p.breakdown ? `<div class="price-break">${p.breakdown}</div>` : ""}
       <ul>${p.perks.map((x) => `<li>${x}</li>`).join("")}</ul>
     </div>
-    <a class="btn ${p.btnCls}" href="${tgLink(p.msg)}" target="_blank" rel="noopener">${p.btnText}</a>
+    <a class="btn ${p.btnCls}" href="${p.href || tgLink(p.msg)}" target="_blank" rel="noopener">${p.btnText}</a>
   </div>
 `).join("");
 </script>
