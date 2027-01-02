@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>App Plans &amp; Extream Pack</title>
+<style>
+  :root {
+    --bg:#0b1120;
+    --surface:#111827;
+    --card:#1e293b;
+    --border:#334155;
+    --text:#f1f5f9;
+    --muted:#94a3b8;
+    --accent:#3b82f6;
+    --accent2:#22c55e;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  .wrap { max-width:1080px; margin:0 auto; padding:24px 16px 64px; }
+  .hero {
+    text-align:center;
+    padding:40px 20px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#1d4ed8 0%,#0f172a 75%);
+    border:1px solid var(--border);
+    margin-bottom:28px;
+  }
+  .hero h1 { margin:0 0 10px; font-size:clamp(26px,4vw,38px); letter-spacing:-0.02em; }
+  .hero p { margin:0 auto; max-width:620px; color:#cbd5e1; font-size:15px; }
+  .badge-top {
+    display:inline-block;
+    font-size:12px;
+    font-weight:600;
+    padding:5px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    margin-bottom:14px;
+  }
+  h2 { font-size:20px; margin:32px 0 14px; }
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:14px;
+  }
+  .plan, .benefit {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+  }
+  .benefit h3 { margin:0 0 6px; font-size:15px; }
+  .benefit p { margin:0; font-size:13px; color:var(--muted); }
+  .plan {
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+  }
+  .plan.popular {
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent), 0 12px 28px rgba(59,130,246,0.2);
+  }
+  .plan.extra { border-color:var(--accent2); }
+  .tag {
+    position:absolute;
+    top:-10px;
+    right:14px;
+    background:var(--accent);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:999px;
+  }
+  .tag.green { background:var(--accent2); color:#052e16; }
+  .plan .name { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .plan .days { font-size:12px; color:var(--muted); margin-bottom:12px; }
+  .plan .price { font-size:32px; font-weight:800; margin-bottom:10px; }
+  .plan .price span { font-size:13px; font-weight:500; color:var(--muted); }
+  .plan ul { list-style:none; padding:0; margin:0 0 18px; font-size:13px; color:#cbd5e1; }
+  .plan li { margin:5px 0; }
+  .plan li::before { content:"\2713 "; color:var(--accent2); font-weight:700; }
+  .btn {
+    display:inline-block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    background:var(--accent);
+    color:#fff;
+    font-weight:600;
+    font-size:14px;
+    padding:11px 14px;
+    border-radius:10px;
+  }
+  .btn.green { background:var(--accent2); color:#052e16; }
+  .btn.sec { background:var(--card); border:1px solid var(--border); color:#e2e8f0; }
+  .note {
+    margin-top:16px;
+    padding:12px 15px;
+    border-radius:10px;
+    background:rgba(59,130,246,0.12);
+    border:1px solid rgba(59,130,246,0.35);
+    color:#bfdbfe;
+    font-size:13px;
+  }
+  footer {
+    margin-top:40px;
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+  }
+  footer a { color:#60a5fa; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="badge-top">App Subscription &bull; Instant Activation</div>
+    <h1>App Plans &amp; Extream Pack</h1>
+    <p>Choose a Lite / Standard plan or add the Extream Pack for extra entertainment on TV and mobile.</p>
+  </section>
+
+  <h2>Why Choose the App?</h2>
+  <div class="grid">
+    <div class="benefit">
+      <h3>&#9889; Fast &amp; Smooth</h3>
+      <p>Clean, lightweight interface built for Android TV and mobile.</p>
+    </div>
+    <div class="benefit">
+      <h3>&#128250; All-in-One</h3>
+      <p>Live channels, movies, and series in one place.</p>
+    </div>
+    <div class="benefit">
+      <h3>&#128260; Instant Renewal</h3>
+      <p>Extend validity anytime without reinstalling the app.</p>
+    </div>
+    <div class="benefit">
+      <h3>&#128274; Personal Validity</h3>
+      <p>Tied to your own Customer ID with clear expiry tracking.</p>
+    </div>
+  </div>
+
+  <h2>Available Plans</h2>
+  <div class="grid" id="plans"></div>
+
+  <div class="note">
+    Looking for standalone IPTV playlist plans? <a href="plans.html" style="color:#fff;font-weight:600">View IPTV Plans &rarr;</a>
+  </div>
+
+  <footer>
+    Need help or custom duration? <a href="https://t.me/atanu_roy?text=Hi%2C%20I%20want%20to%20know%20more%20about%20the%20app%20plans." target="_blank" rel="noopener">Contact us on Telegram</a>.
+  </footer>
+</div>
+
+<script>
+const TELEGRAM_USER = "atanu_roy";
+const PLANS = [
+  {
+    name: "7 Days Plan",
+    daysText: "7 days validity",
+    priceLabel: "\u20B910",
+    suffix: "/ 7 days",
+    tag: "Starter",
+    cls: "",
+    btnCls: "sec",
+    btnText: "Claim 7 Days Plan",
+    msg: "Hi, I want to claim the 7 Days App Plan (\u20B910 / 7 days).",
+    perks: ["Full app access", "TV & mobile ready", "Instant activation"],
+  },
+  {
+    name: "Monthly Plan",
+    daysText: "30 days validity",
+    priceLabel: "\u20B940",
+    suffix: "/ month",
+    tag: "Most Popular",
+    cls: "popular",
+    btnCls: "",
+    btnText: "Claim Monthly Plan",
+    msg: "Hi, I want to claim the Monthly App Plan (\u20B940 / 30 days).",
+    perks: ["Full app access", "TV & mobile ready", "Instant renewal", "Direct support"],
+  },
+  {
+    name: "2 Months Plan",
+    daysText: "60 days validity",
+    priceLabel: "\u20B980",
+    suffix: "/ 60 days",
+    tag: "",
+    cls: "",
+    btnCls: "sec",
+    btnText: "Claim 2 Months Plan",
+    msg: "Hi, I want to claim the 2 Months App Plan (\u20B980 / 60 days).",
+    perks: ["Full app access", "TV & mobile ready", "No monthly hassle", "Direct support"],
+  },
+  {
+    name: "Extream Pack (Add-on)",
+    daysText: "30 days add-on",
+    priceLabel: "\u20B950",
+    suffix: "/ month",
+    tag: "Extra",
+    cls: "extra",
+    btnCls: "green",
+    btnText: "Claim Extream Pack",
+    msg: "Hi, I want to add the Extream Pack (\u20B950 / month) to my app plan.",
+    perks: ["Extra Extream pack access", "Pairs with any active plan", "Instant activation", "Direct support"],
+  },
+];
+
+const tgLink = (msg) => `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(msg)}`;
+
+document.getElementById("plans").innerHTML = PLANS.map((p) => `
+  <div class="plan ${p.cls}">
+    ${p.tag ? `<span class="tag${p.cls === "extra" ? " green" : ""}">${p.tag}</span>` : ""}
+    <div>
+      <div class="name">${p.name}</div>
+      <div class="days">${p.daysText}</div>
+      <div class="price">${p.priceLabel} <span>${p.suffix}</span></div>
+      <ul>${p.perks.map((x) => `<li>${x}</li>`).join("")}</ul>
+    </div>
+    <a class="btn ${p.btnCls}" href="${tgLink(p.msg)}" target="_blank" rel="noopener">${p.btnText}</a>
+  </div>
+`).join("");
+</script>
+</body>
+</html>
