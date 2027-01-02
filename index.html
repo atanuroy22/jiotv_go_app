@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Live TV Plans &amp; Channel List</title>
+<style>
+  :root {
+    --bg:#0b1120;
+    --surface:#111827;
+    --card:#1e293b;
+    --border:#334155;
+    --text:#f1f5f9;
+    --muted:#94a3b8;
+    --accent:#3b82f6;
+    --accent2:#22c55e;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  .wrap { max-width:1080px; margin:0 auto; padding:24px 16px 64px; }
+  .hero {
+    text-align:center;
+    padding:40px 20px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#1d4ed8 0%,#0f172a 75%);
+    border:1px solid var(--border);
+    margin-bottom:28px;
+  }
+  .hero h1 { margin:0 0 10px; font-size:clamp(26px,4vw,38px); letter-spacing:-0.02em; }
+  .hero p { margin:0 auto 18px; max-width:620px; color:#cbd5e1; font-size:15px; }
+  .badge-top {
+    display:inline-block;
+    font-size:12px;
+    font-weight:600;
+    padding:5px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    margin-bottom:14px;
+  }
+  h2 { font-size:20px; margin:32px 0 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:14px;
+  }
+  .benefit, .plan, .step {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+  }
+  .benefit h3, .step h3 { margin:0 0 6px; font-size:15px; }
+  .benefit p, .step p { margin:0; font-size:13px; color:var(--muted); }
+  .plan {
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+  }
+  .plan.popular {
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent), 0 12px 28px rgba(59,130,246,0.2);
+  }
+  .plan.trial {
+    border-color:var(--accent2);
+  }
+  .tag {
+    position:absolute;
+    top:-10px;
+    right:14px;
+    background:var(--accent);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:999px;
+  }
+  .tag.free { background:var(--accent2); color:#052e16; }
+  .plan .name { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .plan .days { font-size:12px; color:var(--muted); margin-bottom:12px; }
+  .plan .price { font-size:32px; font-weight:800; margin-bottom:10px; }
+  .plan .price span { font-size:13px; font-weight:500; color:var(--muted); }
+  .plan ul { list-style:none; padding:0; margin:0 0 18px; font-size:13px; color:#cbd5e1; }
+  .plan li { margin:5px 0; }
+  .plan li::before { content:"\2713 "; color:var(--accent2); font-weight:700; }
+  .btn {
+    display:inline-block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    background:var(--accent);
+    color:#fff;
+    font-weight:600;
+    font-size:14px;
+    padding:11px 14px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+  }
+  .btn.green { background:var(--accent2); color:#052e16; }
+  .btn.sec { background:var(--card); border:1px solid var(--border); color:#e2e8f0; }
+  .btn-inline { width:auto; padding:10px 20px; }
+  .controls {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .controls input, .controls select {
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    padding:9px 12px;
+    font-size:13px;
+    outline:none;
+  }
+  .controls input { flex:1; min-width:190px; }
+  .ch-scroll {
+    max-height:420px;
+    overflow-y:auto;
+    padding:12px;
+    border-radius:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+  }
+  .ch-scroll::-webkit-scrollbar { width:8px; }
+  .ch-scroll::-webkit-scrollbar-track { background:var(--bg); border-radius:8px; }
+  .ch-scroll::-webkit-scrollbar-thumb { background:var(--border); border-radius:8px; }
+  .ch-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+    gap:10px;
+  }
+  .ch {
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:0;
+  }
+  .ch img {
+    width:40px;
+    height:40px;
+    border-radius:8px;
+    object-fit:contain;
+    background:#0f172a;
+    flex-shrink:0;
+  }
+  .ch .info { min-width:0; }
+  .ch .cname {
+    font-size:12.5px;
+    font-weight:600;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .ch .cmeta {
+    font-size:11px;
+    color:var(--muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .count-pill {
+    font-size:12px;
+    font-weight:600;
+    padding:3px 10px;
+    border-radius:999px;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:#cbd5e1;
+  }
+  .more-wrap { text-align:center; margin-top:16px; }
+  footer {
+    margin-top:40px;
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+  }
+  footer a { color:#60a5fa; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="badge-top">No Ads &bull; Fast Edge Delivery &bull; Auto-Updating</div>
+    <h1>Live TV Plans &amp; Channel List</h1>
+    <p>Personal M3U &amp; JSON playlist for Android TV, OTT Navigator, TiviMate, Kodi, and mobile players. Start with a free 1-day trial valid till midnight.</p>
+    <a class="btn green btn-inline" id="heroTrialBtn" target="_blank" rel="noopener">Claim Free Trial on Telegram</a>
+  </section>
+
+  <h2>Why Choose Us?</h2>
+  <div class="grid">
+    <div class="benefit">
+      <h3>&#9889; Fast &amp; Smooth</h3>
+      <p>Quick channel switching with smooth live playback.</p>
+    </div>
+    <div class="benefit">
+      <h3>&#128250; TV &amp; Mobile Ready</h3>
+      <p>Works smoothly on Android TV, phones, and tablets.</p>
+    </div>
+    <div class="benefit">
+      <h3>&#128260; Always Updated</h3>
+      <p>Channels refresh automatically in the background.</p>
+    </div>
+    <div class="benefit">
+      <h3>&#128274; Personal Access</h3>
+      <p>Your own private link with easy Telegram renewal.</p>
+    </div>
+  </div>
+
+  <h2>Simple Plans</h2>
+  <div class="grid" id="plans"></div>
+  <div style="margin-top:12px;padding:12px 15px;border-radius:10px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);color:#fca5a5;font-size:13px;">
+    <strong>Notice:</strong> Sharing, reselling, or restreaming without the Reseller / Restream Pack will result in an <strong>instant ban</strong>. <a href="https://t.me/atanu_roy?text=Hi%2C%20I%20need%20more%20channels%20according%20to%20my%20need." target="_blank" rel="noopener" style="color:#fff;font-weight:600">Contact us</a> for more channels according to your need.
+  </div>
+
+  <h2>
+    <span>Included Channels</span>
+    <span class="count-pill" id="chCount">Loading...</span>
+  </h2>
+  <div class="controls">
+    <input id="chSearch" placeholder="Search channel name..." oninput="renderChannels()" />
+    <select id="chLang" onchange="renderChannels()"><option value="">All Languages</option></select>
+    <select id="chGroup" onchange="renderChannels()"><option value="">All Categories</option></select>
+  </div>
+  <div class="ch-scroll">
+    <div class="ch-grid" id="chGrid"></div>
+  </div>
+
+  <footer>
+    More channels will be added soon &mdash; <a href="https://t.me/atanu_roy?text=Hi%2C%20I%20need%20more%20channels%20according%20to%20my%20need." target="_blank" rel="noopener">contact us on Telegram</a> for more channels according to your need.
+  </footer>
+</div>
+
+<script>
+const TELEGRAM_USER = "atanu_roy";
+const CATALOG_URL = "https://tv.atanu.qzz.io/catalog.json";
+
+const PLANS = [
+  {
+    name: "1 Day Free Trial",
+    daysText: "Valid till 11:59 PM tonight",
+    price: 0,
+    priceLabel: "Free",
+    suffix: "till midnight",
+    tag: "Try Free",
+    cls: "trial",
+    btnCls: "green",
+    btnText: "Claim Free Trial",
+    msg: "Hi, I want to claim the 1 Day Free Trial (valid till midnight) pack.",
+    perks: ["All live channels", "Personal playlist link", "TV & mobile ready", "Zero payment required"],
+  },
+  {
+    name: "Standard Plan",
+    daysText: "30 days validity \u2022 2 Devices",
+    price: 150,
+    priceLabel: "\u20B9150",
+    suffix: "/ month",
+    tag: "Most Popular",
+    cls: "popular",
+    btnCls: "",
+    btnText: "Claim Standard Plan",
+    msg: "Hi, I want to claim the Standard Plan (\u20B9150 / month, 2 devices).",
+    perks: ["All live channels", "Up to 2 devices", "More channels coming soon", "Instant Telegram renewal"],
+  },
+  {
+    name: "Reseller / Restream Pack",
+    daysText: "30 days validity \u2022 Restreamers & resellers",
+    price: 3000,
+    priceLabel: "\u20B93,000",
+    suffix: "/ month",
+    tag: "Business",
+    cls: "",
+    btnCls: "sec",
+    btnText: "Claim Reseller Pack",
+    msg: "Hi, I want to claim the Reseller / Restream Pack (\u20B93,000 / month).",
+    perks: ["Authorized restreaming & reselling", "All live channels", "More channels coming soon", "Direct Telegram support"],
+  },
+];
+
+const tgLink = (msg) => `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(msg)}`;
+
+document.getElementById("heroTrialBtn").href = tgLink(PLANS[0].msg);
+
+document.getElementById("plans").innerHTML = PLANS.map((p) => `
+  <div class="plan ${p.cls}">
+    ${p.tag ? `<span class="tag${p.cls === "trial" ? " free" : ""}">${p.tag}</span>` : ""}
+    <div>
+      <div class="name">${p.name}</div>
+      <div class="days">${p.daysText}</div>
+      <div class="price">${p.priceLabel} <span>${p.suffix}</span></div>
+      <ul>${p.perks.map((x) => `<li>${x}</li>`).join("")}</ul>
+    </div>
+    <a class="btn ${p.btnCls}" href="${tgLink(p.msg)}" target="_blank" rel="noopener">${p.btnText}</a>
+  </div>
+`).join("");
+
+let allChannels = [];
+const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+function renderChannels() {
+  const q = (document.getElementById("chSearch").value || "").trim().toLowerCase();
+  const lang = document.getElementById("chLang").value;
+  const grp = document.getElementById("chGroup").value;
+  const filtered = allChannels.filter((c) => {
+    if (lang && (c.language || "") !== lang) return false;
+    if (grp && (c.group || "") !== grp) return false;
+    if (q && !String(c.name || "").toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById("chCount").textContent = `${filtered.length} Channels`;
+  document.getElementById("chGrid").innerHTML = filtered.map((c) => `
+    <div class="ch">
+      ${c.logo ? `<img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'" />` : ""}
+      <div class="info">
+        <div class="cname" title="${esc(c.name)}">${esc(c.name)}</div>
+        <div class="cmeta">${esc([c.language, c.group].filter(Boolean).join(" \u2022 "))}</div>
+      </div>
+    </div>
+  `).join("") || `<div style="color:#94a3b8;font-size:13px">No matching channels found.</div>`;
+}
+
+(async () => {
+  try {
+    const res = await fetch(CATALOG_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const list = await res.json();
+    allChannels = (Array.isArray(list) ? list : [])
+      .filter((c) => c && c.name && !c.requires_subscription)
+      .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+
+    const langs = [...new Set(allChannels.map((c) => c.language).filter(Boolean))].sort();
+    const groups = [...new Set(allChannels.map((c) => c.group).filter(Boolean))].sort();
+    document.getElementById("chLang").innerHTML += langs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join("");
+    document.getElementById("chGroup").innerHTML += groups.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
+    renderChannels(true);
+  } catch {
+    document.getElementById("chCount").textContent = "Unavailable";
+    document.getElementById("chGrid").innerHTML = `<div style="color:#94a3b8;font-size:13px">Could not load channel list right now. Please try again later.</div>`;
+  }
+})();
+</script>
+</body>
+</html>
